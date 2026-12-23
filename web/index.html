@@ -3047,35 +3047,6 @@ body::before{
     @media(max-width:760px){.cc-topbar{background:rgba(20,32,26,.92)!important}.discover-tools{scroll-margin-top:84px}}
 </style>
   
-<style id="cc-modern-2026">
-/* Modern design + animation layer (2026) */
-:root{--cc-grad:linear-gradient(135deg,#22c55e,#14b8a6 45%,#3b82f6);--cc-glow:0 10px 40px rgba(20,184,166,.35)}
-body{background:radial-gradient(1000px 600px at 15% -10%,rgba(34,197,94,.25),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(59,130,246,.22),transparent 55%),radial-gradient(700px 500px at 50% 115%,rgba(168,85,247,.16),transparent 60%),#0b1220!important;background-attachment:fixed!important}
-@keyframes ccFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes ccFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@keyframes ccShine{from{background-position:0% 50%}to{background-position:200% 50%}}
-.tab-panel{animation:ccFadeUp .45s ease both}
-.grid-cards>*{animation:ccFadeUp .5s ease both}
-.grid-cards>*:nth-child(2){animation-delay:.05s}.grid-cards>*:nth-child(3){animation-delay:.1s}.grid-cards>*:nth-child(4){animation-delay:.15s}.grid-cards>*:nth-child(5){animation-delay:.2s}.grid-cards>*:nth-child(6){animation-delay:.25s}
-.card,.auth-card,.profile-info-card,.community-card{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:20px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(0,0,0,.28)!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
-.card:hover,.community-card:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.55)!important;box-shadow:var(--cc-glow)!important}
-.btn-primary,button.btn-primary{background:var(--cc-grad)!important;background-size:200% 100%!important;border:none!important;border-radius:999px!important;box-shadow:var(--cc-glow)!important;transition:transform .2s ease,background-position .4s ease!important}
-.btn-primary:hover{transform:translateY(-2px) scale(1.02);animation:ccShine 1.2s linear infinite}
-.btn-primary:active{transform:scale(.97)}
-.pill-toggle{transition:all .22s ease!important;border-radius:999px!important}
-.pill-toggle[aria-pressed="true"]{background:var(--cc-grad)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--cc-glow)}
-.pill-toggle:hover{transform:translateY(-2px)}
-.input,input.input,textarea.input,select.input{transition:border-color .2s ease,box-shadow .2s ease!important;border-radius:14px!important}
-.input:focus,input.input:focus,textarea.input:focus{border-color:#2dd4bf!important;box-shadow:0 0 0 4px rgba(45,212,191,.25)!important;outline:none!important}
-.cc-sidebar{background:rgba(10,18,32,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.1)}
-.cc-side-nav button{transition:all .22s ease!important;border-radius:14px!important}
-.cc-side-nav button:hover{transform:translateX(4px)}
-.cc-brand-mark img{animation:ccFloat 4s ease-in-out infinite}
-.home-welcome{border-radius:28px!important;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)!important;animation:ccFadeUp .6s ease both}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#22c55e,#3b82f6);border-radius:999px}::-webkit-scrollbar-track{background:transparent}
-@media(max-width:760px){.card,.auth-card{border-radius:16px!important}.tab-panel{animation-duration:.35s}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
 </head>
   <body>
     <main class="wrap" id="app"></main>
@@ -5086,5 +5057,35 @@ function homeHtml() {
   };
 })();
     </script>
-  </body>
+  <style id="cc-modern-2026">
+/* Modern design + animation layer (2026) */
+:root{--cc-grad:linear-gradient(135deg,#22c55e,#14b8a6 45%,#3b82f6);--cc-glow:0 10px 40px rgba(20,184,166,.35)}
+body{background:radial-gradient(1000px 600px at 15% -10%,rgba(34,197,94,.25),transparent 60%),radial-gradient(900px 500px at 110% 10%,rgba(59,130,246,.22),transparent 55%),radial-gradient(700px 500px at 50% 115%,rgba(168,85,247,.16),transparent 60%),#0b1220!important;background-attachment:fixed!important}
+@keyframes ccFadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes ccFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes ccShine{from{background-position:0% 50%}to{background-position:200% 50%}}
+.tab-panel{animation:ccFadeUp .45s ease both}
+.grid-cards>*{animation:ccFadeUp .5s ease both}
+.grid-cards>*:nth-child(2){animation-delay:.05s}.grid-cards>*:nth-child(3){animation-delay:.1s}.grid-cards>*:nth-child(4){animation-delay:.15s}.grid-cards>*:nth-child(5){animation-delay:.2s}.grid-cards>*:nth-child(6){animation-delay:.25s}
+.card,.auth-card,.profile-info-card,.community-card{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:20px!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(0,0,0,.28)!important;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease!important}
+.card:hover,.community-card:hover{transform:translateY(-5px);border-color:rgba(45,212,191,.55)!important;box-shadow:var(--cc-glow)!important}
+.btn-primary,button.btn-primary{background:var(--cc-grad)!important;background-size:200% 100%!important;border:none!important;border-radius:999px!important;box-shadow:var(--cc-glow)!important;transition:transform .2s ease,background-position .4s ease!important}
+.btn-primary:hover{transform:translateY(-2px) scale(1.02);animation:ccShine 1.2s linear infinite}
+.btn-primary:active{transform:scale(.97)}
+.pill-toggle{transition:all .22s ease!important;border-radius:999px!important}
+.pill-toggle[aria-pressed="true"]{background:var(--cc-grad)!important;color:#fff!important;border-color:transparent!important;box-shadow:var(--cc-glow)}
+.pill-toggle:hover{transform:translateY(-2px)}
+.input,input.input,textarea.input,select.input{transition:border-color .2s ease,box-shadow .2s ease!important;border-radius:14px!important}
+.input:focus,input.input:focus,textarea.input:focus{border-color:#2dd4bf!important;box-shadow:0 0 0 4px rgba(45,212,191,.25)!important;outline:none!important}
+.cc-sidebar{background:rgba(10,18,32,.72)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(255,255,255,.1)}
+.cc-side-nav button{transition:all .22s ease!important;border-radius:14px!important}
+.cc-side-nav button:hover{transform:translateX(4px)}
+.cc-brand-mark img{animation:ccFloat 4s ease-in-out infinite}
+.home-welcome{border-radius:28px!important;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.4)!important;animation:ccFadeUp .6s ease both}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:linear-gradient(#22c55e,#3b82f6);border-radius:999px}::-webkit-scrollbar-track{background:transparent}
+@media(max-width:760px){.card,.auth-card{border-radius:16px!important}.tab-panel{animation-duration:.35s}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.cc-main .discover-empty,.cc-main .card,.cc-main .card-empty{background:linear-gradient(160deg,rgba(30,41,59,.94),rgba(15,23,42,.96))!important;color:#e8eef7!important}.cc-main .discover-empty strong{color:#f8fafc!important}.cc-main .discover-empty p{color:#b6c2d4!important}
+</style>
+</body>
 </html>
