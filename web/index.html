@@ -5103,5 +5103,32 @@ button:focus-visible{outline:2px solid #2dd4bf!important;outline-offset:2px}
 .cc-main .btn-danger,button.btn-danger{background:linear-gradient(135deg,#f43f5e,#dc2626)!important;color:#fff!important;border:none!important;border-radius:999px!important;box-shadow:0 10px 28px rgba(220,38,38,.4)!important}
 .cc-side-nav button{border-radius:14px!important}
 .cc-side-nav button[aria-current="page"],.cc-side-nav button.active{background:var(--cc-grad)!important;color:#fff!important;box-shadow:var(--cc-glow)!important}
-</style></body>
+</style>
+<style>
+#cc-theme-toggle{position:fixed;right:16px;bottom:16px;z-index:9999;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:linear-gradient(135deg,#22c55e,#3b82f6);color:#fff;font-size:22px;box-shadow:0 12px 32px rgba(0,0,0,.4);cursor:pointer}
+#cc-toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);z-index:10000;background:rgba(15,23,42,.95);color:#f1f5f9;padding:12px 20px;border-radius:999px;border:1px solid rgba(45,212,191,.5);opacity:0;pointer-events:none;transition:all .3s ease;font-weight:600}
+#cc-toast.show{opacity:1;transform:translate(-50%,0)}
+#cc-skeleton{position:fixed;inset:0;z-index:10001;background:#0b1220;display:flex;align-items:center;justify-content:center;color:#5eead4;font-size:1.2rem;font-weight:700;transition:opacity .4s ease}
+body.cc-light{background:#eef4f1!important}
+body.cc-light .cc-main .card,body.cc-light .cc-main .card-empty,body.cc-light .cc-main .discover-tools,body.cc-light .cc-main .discover-empty{background:#ffffff!important;color:#1e293b!important}
+body.cc-light .cc-main .card h2,body.cc-light .cc-main .card h3,body.cc-light .tab-panel h1,body.cc-light .tab-panel h2{color:#0f172a!important}
+body.cc-light .cc-main .card p,body.cc-light .cc-main .discover-empty p{color:#475569!important}
+</style>
+<script>
+(function(){
+ var sk=document.createElement('div');sk.id='cc-skeleton';sk.textContent='CampusConnect loading…';document.body.appendChild(sk);
+ window.addEventListener('load',function(){setTimeout(function(){sk.style.opacity='0';setTimeout(function(){sk.remove()},450)},350)});
+ var toast=document.createElement('div');toast.id='cc-toast';document.body.appendChild(toast);
+ window.ccToast=function(msg){toast.textContent=msg;toast.classList.add('show');setTimeout(function(){toast.classList.remove('show')},2600)};
+ var btn=document.createElement('button');btn.id='cc-theme-toggle';btn.type='button';btn.textContent='☀';btn.title='Light / Dark mode';
+ if(localStorage.getItem('cc-theme')==='light'){document.body.classList.add('cc-light');btn.textContent='🌙'}
+ btn.onclick=function(){var light=document.body.classList.toggle('cc-light');localStorage.setItem('cc-theme',light?'light':'dark');btn.textContent=light?'🌙':'☀';window.ccToast(light?'Light mode on':'Dark mode on')};
+ document.body.appendChild(btn);
+ function goTab(tab){var el=document.querySelector('[data-tab="'+tab+'"]');if(el)el.click()}
+ document.addEventListener('click',function(e){var t=e.target.closest('[data-tab]');if(!t)return;var tab=t.getAttribute('data-tab');localStorage.setItem('cc-last-tab',tab);if(location.hash!=='#'+tab)history.pushState({tab:tab},'','#'+tab)});
+ window.addEventListener('popstate',function(){var tab=(location.hash||'').slice(1);if(tab)goTab(tab)});
+ setTimeout(function(){var tab=(location.hash||'').slice(1)||localStorage.getItem('cc-last-tab');if(tab&&tab!=='home')goTab(tab)},1200);
+})();
+</script>
+</body>
 </html>
