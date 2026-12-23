@@ -139,12 +139,12 @@ public class Accounts {
         RANDOM.nextBytes(salt);
         String privilege;
         synchronized (this) {
-            boolean bootstrap = "salman".equalsIgnoreCase(System.getenv("CAMPUSCONNECT_BOOTSTRAP_SUPERADMIN"));
-            if (bootstrap && users.isEmpty() && !"salman".equals(u))
-                throw new CampusException(403, "The first account must use the reserved username Salman.");
-            if ("salman".equals(u) && !users.isEmpty() && !users.containsKey(u))
+            boolean bootstrap = "jayed".equalsIgnoreCase(System.getenv("CAMPUSCONNECT_BOOTSTRAP_SUPERADMIN"));
+            if (bootstrap && users.isEmpty() && !"jayed".equals(u))
+                throw new CampusException(403, "The first account must use the reserved username Jayed.");
+            if ("jayed".equals(u) && !users.isEmpty() && !users.containsKey(u))
                 throw new CampusException(403, "That username is reserved for the super administrator.");
-            privilege = users.isEmpty() && bootstrap && "salman".equals(u) ? "superadmin" : "user";
+            privilege = users.isEmpty() && bootstrap && "jayed".equals(u) ? "superadmin" : "user";
         }
         User user = new User(u, cleanName(name, u), selectedRole, salt, hash(password, salt, ITERATIONS), ITERATIONS, privilege, false);
         String token;
@@ -210,7 +210,7 @@ public class Accounts {
             if(!oldName.equals(next) && users.containsKey(next)) throw new CampusException("That username is already taken.");
             if(!oldName.equals(next)) {
                 users.remove(oldName);
-                if ("salman".equals(oldName)) throw new CampusException(403, "The root administrator username is reserved and cannot be changed.");
+                if ("jayed".equals(oldName)) throw new CampusException(403, "The root administrator username is reserved and cannot be changed.");
                 users.put(next,new User(next,user.name,user.role,user.salt,user.hash,user.iterations,user.privilege,user.suspended));
                 for(Map.Entry<String,Session> e:sessions.entrySet())
                     if(e.getValue().username.equals(oldName)) e.setValue(new Session(next,e.getValue().expires));
@@ -292,8 +292,8 @@ public class Accounts {
         String target = normalize(username);
         User old = users.get(target);
         if (old == null) throw new CampusException(404, "Account not found.");
-        boolean rootActor = "salman".equals(normalize(actor));
-        if ("salman".equals(target)) throw new CampusException(403, "The root Super Admin account is protected.");
+        boolean rootActor = "jayed".equals(normalize(actor));
+        if ("jayed".equals(target)) throw new CampusException(403, "The root Super Admin account is protected.");
         if ("superadmin".equals(old.privilege) && !rootActor)
             throw new CampusException(403, "This account cannot be modified with your current permissions.");
         if (!"user".equals(privilege) && !"admin".equals(privilege) && !"moderator".equals(privilege) && !"superadmin".equals(privilege))
@@ -312,8 +312,8 @@ public class Accounts {
         String target = normalize(username);
         User old = users.get(target);
         if (old == null) throw new CampusException(404, "Account not found.");
-        boolean rootActor = "salman".equals(normalize(actor));
-        if ("salman".equals(target)) throw new CampusException(403, "The root Super Admin account is protected.");
+        boolean rootActor = "jayed".equals(normalize(actor));
+        if ("jayed".equals(target)) throw new CampusException(403, "The root Super Admin account is protected.");
         if ("superadmin".equals(old.privilege) && !rootActor)
             throw new CampusException(403, "This account cannot be modified with your current permissions.");
         if (suspended && (days < 1 || days > 365)) throw new CampusException("Choose a suspension period from 1 to 365 days.");
@@ -327,8 +327,8 @@ public class Accounts {
         String target = normalize(username);
         User old = users.get(target);
         if (old == null) throw new CampusException(404, "Account not found.");
-        boolean rootActor = "salman".equals(normalize(actor));
-        if ("salman".equals(target)) throw new CampusException(403, "The root Super Admin account cannot be deleted.");
+        boolean rootActor = "jayed".equals(normalize(actor));
+        if ("jayed".equals(target)) throw new CampusException(403, "The root Super Admin account cannot be deleted.");
         if ("superadmin".equals(old.privilege) && !rootActor)
             throw new CampusException(403, "This account cannot be modified with your current permissions.");
         users.remove(target);
@@ -404,7 +404,7 @@ public class Accounts {
                 byte[] salt = Base64.getDecoder().decode(Json.getString(m, "salt"));
                 byte[] hash = Base64.getDecoder().decode(Json.getString(m, "hash"));
                 String role = Json.getString(m, "role");
-                String privilege = "salman".equals(username) ? "superadmin" : Json.getString(m, "privilege");
+                String privilege = "jayed".equals(username) ? "superadmin" : Json.getString(m, "privilege");
                 boolean suspended = Boolean.TRUE.equals(m.get("suspended"));
                 long suspendedUntil = m.get("suspendedUntil") instanceof Number ? ((Number)m.get("suspendedUntil")).longValue() : (suspended ? Long.MAX_VALUE : 0L);
                 users.put(username, new User(username, cleanName(Json.getString(m, "name"), username),
