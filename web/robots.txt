@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://campusconnect-es0y.onrender.com/sitemap.xml
+
+
+
