@@ -5130,5 +5130,13 @@ body.cc-light .cc-main .card p,body.cc-light .cc-main .discover-empty p{color:#4
  setTimeout(function(){var tab=(location.hash||'').slice(1)||localStorage.getItem('cc-last-tab');if(tab&&tab!=='home')goTab(tab)},1200);
 })();
 </script>
+
+<style>
+body:not(.cc-light) section.card,body:not(.cc-light) .admin-panel .card,body:not(.cc-light) .tab-panel .card{background:linear-gradient(160deg,rgba(30,41,59,.96),rgba(15,23,42,.97))!important;color:#e8eef7!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:22px!important;box-shadow:0 16px 40px rgba(0,0,0,.35)!important}
+body:not(.cc-light) .tab-panel .card h3,body:not(.cc-light) .tab-panel .card strong{color:#f8fafc!important}
+body:not(.cc-light) .tab-panel .card p,body:not(.cc-light) .tab-panel .card .t-sub{color:#b6c2d4!important}
+body:not(.cc-light) .admin-panel .chip{background:rgba(45,212,191,.18)!important;color:#5eead4!important;border:1px solid rgba(45,212,191,.45)!important}
+.section-head{flex-wrap:wrap;gap:12px}
+</style>
 </body>
 </html>
