@@ -3027,7 +3027,8 @@ body::before{
   .home-stat:hover{transform:none!important}
 }
 
-    </style>
+    @media(max-width:760px){.cc-topbar{background:rgba(20,32,26,.92)!important}.discover-tools{scroll-margin-top:84px}}
+</style>
   </head>
   <body>
     <main class="wrap" id="app"></main>
@@ -3596,11 +3597,11 @@ function homeHtml() {
         ALL_TYPES.forEach(function(t){counts[t]=allPosts.filter(function(p){return p.type===t;}).length;});
         var h='<section class="tab-panel discover-page" aria-label="Discover campus opportunities">';
         h+='<div class="discover-tools"><label class="discover-search"><span class="discover-search-icon" aria-hidden="true">⌕</span><input class="input" data-bind="search" aria-label="Search campus opportunities" placeholder="Search opportunities…" value="'+esc(state.search)+'"></label>';
-        h+='<div class="discover-filters" role="group" aria-label="Filter opportunities by category"><button class="pill-toggle" data-action="filter-type" data-type="all" aria-pressed="'+(state.typeFilter==="all")+'">All <span>'+counts.all+'</span></button><button class="pill-toggle" data-action="filter-type" data-type="my" aria-pressed="'+(state.typeFilter==="my")+'">My Posts <span>'+counts.my+'</span></button>';
+        h+='<div class="discover-filters" role="group" aria-label="Filter opportunities by category"><button class="pill-toggle" data-action="filter-type" data-type="all" aria-pressed="'+(state.typeFilter==="all")+'">All <span>'+counts.all+'</span></button>'+(pc.guest?'':'<button class="pill-toggle" data-action="filter-type" data-type="my" aria-pressed="'+(state.typeFilter==="my")+'">My Posts <span>'+counts.my+'</span></button>');
         ALL_TYPES.forEach(function(t){h+='<button class="pill-toggle" data-action="filter-type" data-type="'+t+'" aria-pressed="'+(state.typeFilter===t)+'">'+esc(TYPE_LABEL[t])+' <span>'+counts[t]+'</span></button>';});
         h+='</div><div class="discover-filter-checks" style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:.45rem;color:#425b48!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="joined" '+(state.discoverJoinedOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#66856a;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#425b48!important;font-size:.875rem!important">Joined</span></label><label style="display:inline-flex;align-items:center;gap:.45rem;color:#425b48!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="faculty" '+(state.discoverFacultyOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#66856a;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#425b48!important;font-size:.875rem!important">Faculty posts</span></label></div><div class="discover-result-count">'+posts.length+' results</div></div>';
         if(!pc.me && !pc.guest)h+='<div class="card-empty discover-empty"><strong>Log in to explore</strong><p>Sign in to view and join campus opportunities.</p></div>';
-        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':(allPosts.length?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':(allPosts.length?'Try another search or category.':'Explore opportunities posted by your campus community.'))+'</p></div>';
+        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':((allPosts.length||q||state.typeFilter!=="all")?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':((allPosts.length||q||state.typeFilter!=="all")?'Try another search or category.':'Explore opportunities posted by your campus community.'))+'</p></div>';
         else h+='<div class="grid-cards discover-grid">'+posts.map(groupPostCardHtml).join('')+'</div>';
         return h+'</section>';
       }
@@ -4421,10 +4422,11 @@ function homeHtml() {
         if (pc.guest) {
           var blocked = e.target.closest("[data-pc], [data-chat-thread], [data-messenger-send], [data-open-dm], [data-account-message]");
           var guestAction = e.target.closest("[data-action]");
-          var allowed = guestAction && ["guest-login","guest-exit","filter-type","goto","dismiss-error"].indexOf(guestAction.getAttribute("data-action")) >= 0;
+          var allowed = guestAction && ["guest-login","guest-exit","filter-type","goto","dismiss-error","toggle-sidebar","close-mobile-sidebar","toggle-sidebar-desktop"].indexOf(guestAction.getAttribute("data-action")) >= 0;
+          if (guestAction && guestAction.getAttribute("data-action")==="filter-type" && guestAction.getAttribute("data-type")==="my") { e.preventDefault(); e.stopImmediatePropagation(); alert("Please sign in to view your posts."); return; }
           if (blocked || (guestAction && !allowed)) { e.preventDefault(); e.stopImmediatePropagation(); alert("Please sign in or create an account to use this feature."); return; }
           if (guestAction && guestAction.getAttribute("data-action")==="guest-login") { pc.guest=false; render(); return; }
-          if (guestAction && guestAction.getAttribute("data-action")==="guest-exit") { pc.guest=false; pc.loaded=true; pc.sig=""; pc.mode="login"; pc.roleChoice=null; pc.error=""; state.tab="discover"; render(); window.scrollTo(0,0); return; }
+          if (guestAction && guestAction.getAttribute("data-action")==="guest-exit") { pc.guest=false; try{sessionStorage.removeItem("cc-guest");}catch(err){} pc.loaded=true; pc.sig=""; pc.mode="login"; pc.roleChoice=null; pc.error=""; state.tab="discover"; render(); window.scrollTo(0,0); return; }
         }
         var el = e.target.closest("[data-action]");
         if (!el) return;
@@ -4705,10 +4707,10 @@ function homeHtml() {
         render();
         if (window.ccMaybeStartFirstVisitTour) window.ccMaybeStartFirstVisitTour();
       }
-      function pcLoad() { apiCall("GET", "/api/projects").then(function (s) { pcApply(s); if (pc.me) pcMessengerLoad(); }).catch(function () { pc.loaded = true; pc.error = "Could not connect to the sign-in service."; render(); }); }
+      function pcLoad() { apiCall("GET", "/api/projects").then(function (s) { pcApply(s); if (pc.me) { try{sessionStorage.removeItem("cc-guest");}catch(err){} pcMessengerLoad(); } else { var wasGuest=false; try{wasGuest=sessionStorage.getItem("cc-guest")==="1";}catch(err){} if (wasGuest) enterGuestMode(); } }).catch(function () { pc.loaded = true; pc.error = "Could not connect to the sign-in service."; render(); }); }
       function enterGuestMode() {
         apiCall("GET", "/api/projects").then(function (s) {
-          pc.guest = true; pc.me = null; pc.profile = null; pc.messenger = {publicMessages:[],directThreads:[]};
+          pc.guest = true; try{sessionStorage.setItem("cc-guest","1");}catch(err){} pc.me = null; pc.profile = null; pc.messenger = {publicMessages:[],directThreads:[]};
           state.tab = "discover"; state.typeFilter = "all"; pcApply(s, true);
         }).catch(function(){ alert("Guest preview is temporarily unavailable. Please try again."); });
       }
