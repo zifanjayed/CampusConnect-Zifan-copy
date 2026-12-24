@@ -5270,5 +5270,14 @@ body{padding-bottom:72px!important}
  document.getElementById('cc-nav-theme').onclick=function(){var light=document.body.classList.toggle('cc-light');localStorage.setItem('cc-theme',light?'light':'dark');if(window.ccToast)ccToast(light?'Light mode':'Dark mode')};
 })();
 </script>
-<style>html,body{overflow-x:hidden!important;max-width:100vw}.auth-card{box-sizing:border-box!important;width:calc(100vw - 24px)!important;max-width:440px!important}.auth-card p{overflow-wrap:break-word}</style></body>
+<style>html,body{overflow-x:hidden!important;max-width:100vw}.auth-card{box-sizing:border-box!important;width:calc(100vw - 24px)!important;max-width:440px!important}.auth-card p{overflow-wrap:break-word}</style>
+<style>
+.auth-card h1,.auth-card h2{font-size:1.55rem!important;line-height:1.15!important}
+.role-choice{display:block!important;width:100%!important;margin:10px 0!important;border-radius:16px!important}
+#cc-bottomnav.cc-hidden{display:none!important}
+</style>
+<script>
+(function(){function check(){var nav=document.getElementById('cc-bottomnav');if(!nav)return;var auth=document.querySelector('.auth-card');var logged=document.querySelector('.cc-sidebar');nav.classList.toggle('cc-hidden',!!auth&&!logged)}setInterval(check,600);check()})();
+</script>
+</body>
 </html>
