@@ -5138,5 +5138,52 @@ body:not(.cc-light) .tab-panel .card p,body:not(.cc-light) .tab-panel .card .t-s
 body:not(.cc-light) .admin-panel .chip{background:rgba(45,212,191,.18)!important;color:#5eead4!important;border:1px solid rgba(45,212,191,.45)!important}
 .section-head{flex-wrap:wrap;gap:12px}
 </style>
+
+<style>
+#cc-tools-btn{position:fixed;left:16px;bottom:16px;z-index:9999;padding:14px 20px;border-radius:999px;border:none;background:linear-gradient(135deg,#22c55e,#3b82f6);color:#fff;font-weight:800;box-shadow:0 12px 32px rgba(0,0,0,.4);cursor:pointer}
+#cc-tools{position:fixed;inset:0;z-index:10002;background:rgba(2,6,23,.8);backdrop-filter:blur(8px);display:none;overflow:auto;padding:20px}
+#cc-tools.open{display:block}
+.cc-tools-card{max-width:720px;margin:20px auto;background:linear-gradient(160deg,#1e293b,#0f172a);color:#e8eef7;border:1px solid rgba(255,255,255,.15);border-radius:24px;padding:22px}
+.cc-tools-card h2{color:#fff}.cc-tools-card h3{color:#5eead4;margin-top:22px}
+.cc-tools-card input,.cc-tools-card select,.cc-tools-card textarea{width:100%;margin:6px 0;padding:11px;border-radius:12px;border:1px solid rgba(148,163,184,.4);background:#0f172a;color:#f1f5f9}
+.cc-tools-card button{padding:10px 18px;border-radius:999px;border:none;background:linear-gradient(135deg,#22c55e,#14b8a6);color:#fff;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.cc-tools-item{background:rgba(255,255,255,.07);border-radius:14px;padding:10px 14px;margin:8px 0}
+</style>
+<button id="cc-tools-btn" type="button">🧰 Campus Tools</button>
+<div id="cc-tools"><div class="cc-tools-card">
+<button id="cc-tools-close" type="button" style="float:right">✕ Close</button>
+<h2>Campus Tools</h2>
+<h3>🎓 CGPA Calculator</h3>
+<input id="cc-cgpa-in" placeholder="Grades comma diye: 3.75, 3.50, 4.00">
+<button id="cc-cgpa-btn" type="button">Calculate</button><div id="cc-cgpa-out"></div>
+<h3>⏳ Exam Countdown</h3>
+<input id="cc-exam-date" type="date"><button id="cc-exam-btn" type="button">Countdown</button><div id="cc-exam-out"></div>
+<h3>📌 Notice / Lost & Found / Blood Donor / Assignment</h3>
+<select id="cc-note-type"><option>Notice</option><option>Lost & Found</option><option>Blood Donor</option><option>Assignment</option><option>Event</option><option>Job / Internship</option><option>Ride Share</option></select>
+<input id="cc-note-text" placeholder="Lekho ekhane…">
+<button id="cc-note-add" type="button">Add</button>
+<div id="cc-notes"></div>
+<h3>🗳️ Poll</h3>
+<input id="cc-poll-q" placeholder="Poll question">
+<button id="cc-poll-yes" type="button">👍 Yes</button><button id="cc-poll-no" type="button">👎 No</button>
+<div id="cc-poll-out"></div>
+</div></div>
+<script>
+(function(){
+ var panel=document.getElementById('cc-tools');
+ document.getElementById('cc-tools-btn').onclick=function(){panel.classList.add('open');renderNotes()};
+ document.getElementById('cc-tools-close').onclick=function(){panel.classList.remove('open')};
+ document.getElementById('cc-cgpa-btn').onclick=function(){var v=document.getElementById('cc-cgpa-in').value.split(',').map(Number).filter(function(n){return n>0});document.getElementById('cc-cgpa-out').textContent=v.length?('CGPA: '+(v.reduce(function(a,b){return a+b},0)/v.length).toFixed(2)):''};
+ document.getElementById('cc-exam-btn').onclick=function(){var d=new Date(document.getElementById('cc-exam-date').value);var days=Math.ceil((d-new Date())/86400000);document.getElementById('cc-exam-out').textContent=isNaN(days)?'':'Exam er baki '+days+' din'};
+ function notes(){try{return JSON.parse(localStorage.getItem('cc-notes')||'[]')}catch(e){return[]}}
+ function renderNotes(){document.getElementById('cc-notes').innerHTML=notes().map(function(n){return '<div class="cc-tools-item"><b>'+n.t+'</b>: '+n.x.replace(/</g,'&lt;')+'</div>'}).join('')||'<p>Kichu nai ekhono.</p>'}
+ document.getElementById('cc-note-add').onclick=function(){var x=document.getElementById('cc-note-text').value.trim();if(!x)return;var a=notes();a.unshift({t:document.getElementById('cc-note-type').value,x:x});localStorage.setItem('cc-notes',JSON.stringify(a));document.getElementById('cc-note-text').value='';renderNotes();if(window.ccToast)ccToast('Add hoise')};
+ function poll(){try{return JSON.parse(localStorage.getItem('cc-poll')||'{"y":0,"n":0}')}catch(e){return{y:0,n:0}}}
+ function showPoll(){var p=poll();document.getElementById('cc-poll-out').textContent='Yes: '+p.y+' · No: '+p.n}
+ document.getElementById('cc-poll-yes').onclick=function(){var p=poll();p.y++;localStorage.setItem('cc-poll',JSON.stringify(p));showPoll()};
+ document.getElementById('cc-poll-no').onclick=function(){var p=poll();p.n++;localStorage.setItem('cc-poll',JSON.stringify(p));showPoll()};
+ showPoll();
+})();
+</script>
 </body>
 </html>
