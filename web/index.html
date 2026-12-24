@@ -5248,5 +5248,27 @@ input.input,.input{padding:.65rem .9rem!important;font-size:.92rem!important;bor
 .auth-card{padding-bottom:84px!important}
 @media(max-width:640px){.auth-card{margin:12px!important}.role-choice{margin:10px 0!important}}
 </style>
+
+<style>
+#cc-tools-btn,#cc-theme-toggle{display:none!important}
+#cc-bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:9999;display:flex;justify-content:space-around;background:rgba(10,18,32,.94);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.12);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+#cc-bottomnav button{background:none!important;border:none!important;color:#cbd5e1!important;font-size:.72rem!important;font-weight:650;padding:6px 10px!important;min-height:0!important;border-radius:10px!important;box-shadow:none!important}
+#cc-bottomnav button:active,#cc-bottomnav button:hover{color:#5eead4!important;background:rgba(45,212,191,.12)!important;transform:none}
+body{padding-bottom:72px!important}
+.role-choice{min-height:0!important}
+</style>
+<nav id="cc-bottomnav">
+<button type="button" data-cc-nav="home">🏠<br>Home</button>
+<button type="button" data-cc-nav="discover">🧭<br>Discover</button>
+<button type="button" id="cc-nav-tools">🧰<br>Tools</button>
+<button type="button" id="cc-nav-theme">☀️<br>Theme</button>
+</nav>
+<script>
+(function(){
+ document.querySelectorAll('[data-cc-nav]').forEach(function(b){b.onclick=function(){var t=document.querySelector('[data-tab="'+b.getAttribute('data-cc-nav')+'"]');if(t)t.click();window.scrollTo({top:0,behavior:'smooth'})}});
+ document.getElementById('cc-nav-tools').onclick=function(){document.getElementById('cc-tools').classList.add('open')};
+ document.getElementById('cc-nav-theme').onclick=function(){var light=document.body.classList.toggle('cc-light');localStorage.setItem('cc-theme',light?'light':'dark');if(window.ccToast)ccToast(light?'Light mode':'Dark mode')};
+})();
+</script>
 </body>
 </html>
