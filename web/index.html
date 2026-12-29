@@ -1065,7 +1065,7 @@ select.input option{background:#0f172a;color:#f1f5f9}
       .discover-result-count { color:#405d45!important;background:rgba(255,253,248,.95)!important;border-color:rgba(43,67,51,.16)!important; }
       .discover-result-count span { color:#718073!important; }
       .discover-tools { background:linear-gradient(145deg,#fffdf8,#f0eee6)!important;border:1px solid rgba(43,67,51,.16)!important;box-shadow:0 12px 28px rgba(5,15,9,.12)!important; }
-      .discover-filter-heading>span:first-child,.discover-filter-label { color:#425b48!important; }
+      .discover-filter-heading>span:first-child,.discover-filter-label { color:#a9b8d8!important; }
       .discover-filter-hint { color:#7a8479!important; }
       .discover-filter-label:after { background:linear-gradient(90deg,rgba(92,125,92,.28),transparent)!important; }
       .discover-filters .pill-toggle { color:#536257!important;background:#f3f1e9!important;border-color:rgba(43,67,51,.17)!important; }
@@ -3617,9 +3617,9 @@ function homeHtml() {
         h+='<div class="discover-tools"><label class="discover-search"><span class="discover-search-icon" aria-hidden="true">⌕</span><input class="input" data-bind="search" aria-label="Search campus opportunities" placeholder="Search opportunities…" value="'+esc(state.search)+'"></label>';
         h+='<div class="discover-filters" role="group" aria-label="Filter opportunities by category"><button class="pill-toggle" data-action="filter-type" data-type="all" aria-pressed="'+(state.typeFilter==="all")+'">All <span>'+counts.all+'</span></button>'+(pc.guest?'':'<button class="pill-toggle" data-action="filter-type" data-type="my" aria-pressed="'+(state.typeFilter==="my")+'">My Posts <span>'+counts.my+'</span></button>');
         ALL_TYPES.forEach(function(t){h+='<button class="pill-toggle" data-action="filter-type" data-type="'+t+'" aria-pressed="'+(state.typeFilter===t)+'">'+esc(TYPE_LABEL[t])+' <span>'+counts[t]+'</span></button>';});
-        h+='</div><div class="discover-filter-checks" style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:.45rem;color:#425b48!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="joined" '+(state.discoverJoinedOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#66856a;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#425b48!important;font-size:.875rem!important">Joined</span></label><label style="display:inline-flex;align-items:center;gap:.45rem;color:#425b48!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="faculty" '+(state.discoverFacultyOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#66856a;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#425b48!important;font-size:.875rem!important">Faculty posts</span></label></div><div class="discover-result-count">'+posts.length+' results</div></div>';
+        h+='</div><div class="discover-filter-checks" style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:.45rem;color:#a9b8d8!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="joined" '+(state.discoverJoinedOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#3b82f6;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#a9b8d8!important;font-size:.875rem!important">Joined</span></label><label style="display:inline-flex;align-items:center;gap:.45rem;color:#a9b8d8!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="faculty" '+(state.discoverFacultyOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#3b82f6;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#a9b8d8!important;font-size:.875rem!important">Faculty posts</span></label></div><div class="discover-result-count">'+posts.length+' results</div></div>';
         if(!pc.me && !pc.guest)h+='<div class="card-empty discover-empty"><strong>Log in to explore</strong><p>Sign in to view and join campus opportunities.</p></div>';
-        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':((allPosts.length||q||state.typeFilter!=="all")?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':((allPosts.length||q||state.typeFilter!=="all")?'Try another search or category.':'Explore opportunities posted by your campus community.'))+'</p></div>';
+        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':((allPosts.length||q||state.typeFilter!=="all")?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':((allPosts.length||q||state.typeFilter!=="all")?'Try another search or category.':'Be the first to share an opportunity with your campus community.'))+'</p><div class="cc-empty-actions"><button type="button" class="btn-ghost cc-clear-filters">Clear search &amp; filters</button>'+(pc.guest?'<button type="button" class="btn-primary" data-action="guest-exit">Sign in to post</button>':'<button type="button" class="btn-primary" data-action="open-post-form">Create a post</button>')+'</div></div>';
         else h+='<div class="grid-cards discover-grid">'+posts.map(groupPostCardHtml).join('')+'</div>';
         return h+'</section>';
       }
@@ -5167,13 +5167,13 @@ body:not(.cc-light) .admin-panel .chip{background:rgba(45,212,191,.18)!important
 <a href="http://studentportal.diu.edu.bd/login" target="_blank" rel="noopener" style="display:inline-block;padding:.55rem 1rem;border-radius:12px;background:linear-gradient(135deg,#22c55e,#0ea5e9);color:#fff;font-size:.88rem;font-weight:700;text-decoration:none">Check Semester Result</a>
 </div>
 <h3>🎓 CGPA Calculator</h3>
-<input id="cc-cgpa-in" placeholder="Grades comma diye: 3.75, 3.50, 4.00">
+<input id="cc-cgpa-in" placeholder="Grades separated by commas: 3.75, 3.50, 4.00">
 <button id="cc-cgpa-btn" type="button">Calculate</button><div id="cc-cgpa-out"></div>
 <h3>⏳ Exam Countdown</h3>
 <input id="cc-exam-date" type="date"><button id="cc-exam-btn" type="button">Countdown</button><div id="cc-exam-out"></div>
-<h3>📌 Notice / Lost & Found / Blood Donor / Assignment</h3>
+<h3>📌 Notice / Study / Lost &amp; Found / Events</h3>
 <select id="cc-note-type"><option>Notice</option><option>Lost & Found</option><option>Blood Donor</option><option>Assignment</option><option>Event</option><option>Job / Internship</option><option>Ride Share</option></select>
-<input id="cc-note-text" placeholder="Lekho ekhane…">
+<input id="cc-note-text" placeholder="Write here…">
 <button id="cc-note-add" type="button">Add</button>
 <div id="cc-notes"></div>
 <h3>🗳️ Poll</h3>
@@ -5187,10 +5187,10 @@ body:not(.cc-light) .admin-panel .chip{background:rgba(45,212,191,.18)!important
  document.getElementById('cc-tools-btn').onclick=function(){panel.classList.add('open');renderNotes()};
  document.getElementById('cc-tools-close').onclick=function(){panel.classList.remove('open')};
  document.getElementById('cc-cgpa-btn').onclick=function(){var v=document.getElementById('cc-cgpa-in').value.split(',').map(Number).filter(function(n){return n>0});document.getElementById('cc-cgpa-out').textContent=v.length?('CGPA: '+(v.reduce(function(a,b){return a+b},0)/v.length).toFixed(2)):''};
- document.getElementById('cc-exam-btn').onclick=function(){var d=new Date(document.getElementById('cc-exam-date').value);var days=Math.ceil((d-new Date())/86400000);document.getElementById('cc-exam-out').textContent=isNaN(days)?'':'Exam er baki '+days+' din'};
+ document.getElementById('cc-exam-btn').onclick=function(){var d=new Date(document.getElementById('cc-exam-date').value);var days=Math.ceil((d-new Date())/86400000);document.getElementById('cc-exam-out').textContent=isNaN(days)?'':days<0?'That date has passed':days+' days until the exam'};
  function notes(){try{return JSON.parse(localStorage.getItem('cc-notes')||'[]')}catch(e){return[]}}
- function renderNotes(){document.getElementById('cc-notes').innerHTML=notes().map(function(n){return '<div class="cc-tools-item"><b>'+n.t+'</b>: '+n.x.replace(/</g,'&lt;')+'</div>'}).join('')||'<p>Kichu nai ekhono.</p>'}
- document.getElementById('cc-note-add').onclick=function(){var x=document.getElementById('cc-note-text').value.trim();if(!x)return;var a=notes();a.unshift({t:document.getElementById('cc-note-type').value,x:x});localStorage.setItem('cc-notes',JSON.stringify(a));document.getElementById('cc-note-text').value='';renderNotes();if(window.ccToast)ccToast('Add hoise')};
+ function renderNotes(){document.getElementById('cc-notes').innerHTML=notes().map(function(n){return '<div class="cc-tools-item"><b>'+n.t+'</b>: '+n.x.replace(/</g,'&lt;')+'</div>'}).join('')||'<p>Nothing here yet.</p>'}
+ document.getElementById('cc-note-add').onclick=function(){var x=document.getElementById('cc-note-text').value.trim();if(!x)return;var a=notes();a.unshift({t:document.getElementById('cc-note-type').value,x:x});localStorage.setItem('cc-notes',JSON.stringify(a));document.getElementById('cc-note-text').value='';renderNotes();if(window.ccToast)ccToast('Added')};
  function poll(){try{return JSON.parse(localStorage.getItem('cc-poll')||'{"y":0,"n":0}')}catch(e){return{y:0,n:0}}}
  function showPoll(){var p=poll();document.getElementById('cc-poll-out').textContent='Yes: '+p.y+' · No: '+p.n}
  document.getElementById('cc-poll-yes').onclick=function(){var p=poll();p.y++;localStorage.setItem('cc-poll',JSON.stringify(p));showPoll()};
@@ -5418,5 +5418,79 @@ h1,h2,h3,h4,.font-display,.section-head,.post-title,.hero-kicker{color:var(--cc-
 a{color:#93c5fd!important}
 ::-webkit-scrollbar-thumb{background:linear-gradient(#2563eb,#14b8a6)!important}
 </style>
+
+<style id="cc-audit-fix-v9">
+/* unified navy/blue, no cream/green-gold */
+.auth-submit,.cc-side-create,.home-actions .home-primary{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important;box-shadow:0 10px 24px rgba(59,130,246,.35)!important}
+.discover-result-count{background:rgba(59,130,246,.14)!important;color:#bfdbfe!important;border:1px solid rgba(125,165,255,.35)!important;border-radius:12px!important;padding:8px 12px!important}
+.pill-toggle[aria-pressed="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important}
+.cc-empty-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.discover-empty{text-align:center;padding:36px 20px!important}.discover-empty strong{font-size:1.15rem}
+/* bottom nav compact centered */
+#cc-bottomnav{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(560px,100vw);border-radius:18px 18px 0 0;justify-content:space-around!important}
+#cc-bottomnav button.cc-nav-active{color:#fff!important;background:linear-gradient(90deg,rgba(37,99,235,.9),rgba(124,58,237,.9))!important}
+/* tools modal scrollable */
+#cc-tools{overflow:hidden!important;padding:14px!important}
+.cc-tools-card{max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;margin:0 auto!important;scrollbar-width:thin}
+.cc-tools-card button{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important}
+.cc-tools-card button:disabled{opacity:.45;cursor:not-allowed}
+.cc-result-notice{background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(139,92,246,.14))!important;border-color:rgba(125,165,255,.45)!important}
+.cc-result-notice a{background:linear-gradient(90deg,#2563eb,#7c3aed)!important}
+/* welcome fit */
+.auth-card.cc-carbon{max-height:calc(100dvh - 20px);overflow-y:auto;scrollbar-width:none}
+@media(min-width:900px){.auth-card.cc-carbon{max-width:560px!important}}
+/* show password */
+.cc-pass-wrap{position:relative}.cc-pass-wrap .auth-field{padding-right:74px!important;width:100%}
+.cc-show-pass{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:rgba(59,130,246,.18)!important;color:#bfdbfe!important;border:1px solid rgba(125,165,255,.4)!important;border-radius:999px;padding:5px 10px!important;font-size:.75rem!important;font-weight:700;cursor:pointer;min-height:0!important}
+/* light mode readable everywhere */
+body.cc-light{background:#eef2ff!important;color:#0f172a!important}
+body.cc-light .cc-sidebar,body.cc-light .cc-topbar,body.cc-light #cc-bottomnav{background:rgba(255,255,255,.96)!important;color:#0f172a!important;border-color:#c7d2fe!important}
+body.cc-light .cc-sidebar button,body.cc-light .cc-topbar *,body.cc-light #cc-bottomnav button{color:#1e3a8a!important}
+body.cc-light .card,body.cc-light .tab-panel,body.cc-light .discover-tools,body.cc-light .card-empty,body.cc-light .discover-empty,body.cc-light .cc-tools-card{background:#fff!important;color:#0f172a!important;border-color:#c7d2fe!important}
+body.cc-light h1,body.cc-light h2,body.cc-light h3,body.cc-light strong{color:#0f172a!important}
+body.cc-light p,body.cc-light .t-sub,body.cc-light label,body.cc-light span{color:#334155!important}
+body.cc-light .input,body.cc-light input,body.cc-light select,body.cc-light textarea{background:#fff!important;color:#0f172a!important;border-color:#a5b4fc!important}
+body.cc-light .pill-toggle{background:#e0e7ff!important;color:#1e3a8a!important}
+body.cc-light .pill-toggle[aria-pressed="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important}
+body.cc-light .discover-result-count{background:#dbeafe!important;color:#1e40af!important}
+</style>
+<script id="cc-audit-fix-v9-js">
+(function(){
+ function isGuest(){return !!document.querySelector('[data-action="guest-exit"]')}
+ function syncNav(){var cur=document.querySelector('[data-tab][aria-current="page"]');var tab=cur?cur.getAttribute('data-tab'):'discover';
+  document.querySelectorAll('[data-cc-nav]').forEach(function(b){b.classList.toggle('cc-nav-active',b.getAttribute('data-cc-nav')===tab)});}
+ document.querySelectorAll('[data-cc-nav]').forEach(function(b){b.onclick=function(){
+   var name=b.getAttribute('data-cc-nav');
+   var t=document.querySelector('.cc-side-nav [data-tab="'+name+'"]')||document.querySelector('[data-action="goto"][data-tab="'+name+'"]');
+   if(t){t.click()}
+   else if(name==='home'){var exit=document.querySelector('[data-action="guest-exit"]');if(exit)exit.click();}
+   window.scrollTo({top:0,behavior:'smooth'});setTimeout(syncNav,350);};});
+ document.addEventListener('click',function(e){
+   if(e.target.closest('.cc-clear-filters')){
+     var inp=document.querySelector('[data-bind="search"]');if(inp){inp.value='';inp.dispatchEvent(new Event('input',{bubbles:true}));}
+     document.querySelectorAll('[data-discover-filter]:checked').forEach(function(c){c.click()});
+     var all=document.querySelector('[data-action="filter-type"][data-type="all"]');if(all)all.click();}
+   setTimeout(syncNav,350);});
+ // show-password injection (re-renders wipe DOM, so observe)
+ function addShowPass(){document.querySelectorAll('input[type="password"]').forEach(function(inp){
+   if(inp.dataset.ccShow||inp.closest('.cc-pass-wrap'))return;inp.dataset.ccShow='1';
+   var wrap=document.createElement('div');wrap.className='cc-pass-wrap';
+   inp.parentNode.insertBefore(wrap,inp);wrap.appendChild(inp);
+   var btn=document.createElement('button');btn.type='button';btn.className='cc-show-pass';btn.textContent='Show';
+   btn.onclick=function(){var show=inp.type==='password';inp.type=show?'text':'password';btn.textContent=show?'Hide':'Show';inp.focus()};
+   wrap.appendChild(btn);});}
+ // guest gating for tools poll/notes + poll needs question
+ function gateTools(){var guest=isGuest();
+   ['cc-poll-yes','cc-poll-no','cc-note-add'].forEach(function(id){var el=document.getElementById(id);if(el){el.disabled=guest;el.title=guest?'Sign in to use this':''}});
+   var out=document.getElementById('cc-poll-out');
+   if(guest&&out&&!document.getElementById('cc-guest-note')){var n=document.createElement('p');n.id='cc-guest-note';n.textContent='Sign in to add notices and vote in polls.';out.parentNode.insertBefore(n,out);}
+   var yes=document.getElementById('cc-poll-yes'),no=document.getElementById('cc-poll-no');
+   [yes,no].forEach(function(el){if(el&&!el.dataset.ccGate){el.dataset.ccGate='1';el.addEventListener('click',function(ev){
+     var q=document.getElementById('cc-poll-q');if(q&&!q.value.trim()){ev.stopImmediatePropagation();ev.preventDefault();if(window.ccToast)ccToast('Write a poll question first');}},true);}});}
+ function tick(){addShowPass();gateTools();syncNav()}
+ new MutationObserver(function(){tick()}).observe(document.body,{childList:true,subtree:true});
+ tick();
+})();
+</script>
 </body>
 </html>
