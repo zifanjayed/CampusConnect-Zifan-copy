@@ -4857,7 +4857,23 @@ function homeHtml() {
         var roleName = pc.roleChoice === "teacher" ? "Teacher" : "Student";
         var brand = '<div class="auth-brand"><div class="auth-logo"><img src="/assets/campusconnect-logo.webp" alt="CampusConnect" /></div><div><div class="font-display" style="font-size:1.2rem;font-weight:900">CampusConnect</div><div style="font-size:.72rem;color:#aab3ca;letter-spacing:.12em;text-transform:uppercase">Your campus. Your community.</div></div></div>';
         if (!pc.roleChoice) {
-          return '<section class="auth-screen"><div class="auth-stars"></div><div class="auth-card auth-card-wide">'+
+          var brandCarbon = '<div class="auth-brand cc-carbon-brand"><div class="auth-logo"><img src="/assets/campusconnect-logo.webp" alt="CampusConnect" /></div><div><div class="cc-carbon-name">Campus<br>Connect</div><div class="cc-carbon-tag">Learn \u2022 Connect \u2022 Belong</div></div></div>';
+          return '<section class="auth-screen cc-carbon-screen"><div class="auth-card auth-card-wide cc-carbon">' +
+            '<div class="auth-topline">' + brandCarbon + '<button type="button" class="auth-tour-button cc-carbon-tour" data-action="take-tour"><span class="cc-carbon-play">\u25b6</span> Take a Tour</button></div>' +
+            '<h1 class="cc-carbon-h1">Welcome to<br>Campus<span>Connect</span></h1>' +
+            '<p class="cc-carbon-sub">Your campus, connected. Find clubs, events, courses and people \u2014 all in one place.</p>' +
+            '<div class="cc-carbon-hero"><div class="cc-carbon-stats"><div><strong>12k+</strong><small>Students</small></div><div><strong>320+</strong><small>Clubs &amp; Events</small></div><div class="cc-carbon-loved"><span class="cc-carbon-avatars"><i>\ud83d\ude0a</i><i>\ud83d\ude0e</i><i>\ud83d\ude04</i></span><small>\u2605\u2605\u2605 Loved on campus</small></div></div></div>' +
+            '<div class="cc-carbon-joining"><strong>I am joining as</strong><span>Choose your role to continue</span></div>' +
+            '<div class="role-choice-grid cc-carbon-grid">' +
+            '<button type="button" class="role-choice cc-carbon-card" data-pc="role" data-role="student"><span class="role-choice-icon">\ud83c\udf93</span><strong>Student</strong><span>Explore clubs, events, resources &amp; more.</span><span class="cc-carbon-checks"><em>\u2713 Discover campus life</em><em>\u2713 Join groups &amp; events</em></span><b class="cc-carbon-continue cc-carbon-continue-blue">Continue \u2192</b></button>' +
+            '<button type="button" class="role-choice cc-carbon-card" data-pc="role" data-role="teacher"><span class="role-choice-icon">\ud83d\udcda</span><strong>Teacher</strong><span>Share resources, manage classes &amp; connect.</span><span class="cc-carbon-checks"><em>\u2713 Create &amp; manage classes</em><em>\u2713 Connect with students</em></span><b class="cc-carbon-continue">Continue \u2192</b></button></div>' +
+            '<p class="cc-carbon-signin">Already have an account? <button type="button" data-pc="role" data-role="student">Sign In</button></p>' +
+            '<button type="button" class="cc-carbon-create" data-pc="role" data-role="student">\ud83d\udc64\u2795 Create an Account</button>' +
+            '<button class="auth-switch cc-carbon-guest" type="button" data-action="guest-login">Continue as Guest \u2192</button>' +
+            '<p class="cc-carbon-terms">By continuing, you agree to our<br><u>Terms of Service</u> and <u>Privacy Policy</u></p>' +
+            '</div></section>';
+        }
+        return '<section class="auth-screen"><div class="auth-stars"></div><div class="auth-card auth-card-wide">'+
             '<div class="auth-topline">'+brand+'<button type="button" class="auth-tour-button" data-action="take-tour">▶ Take a Tour</button></div>'+
             '<p class="hero-kicker" style="color:#9c96ff">WELCOME TO CAMPUSCONNECT</p><h1 class="auth-title">How will you use CampusConnect?</h1><p class="auth-sub">Choose the role that best describes you. We’ll tailor your account and profile experience to match.</p>'+
             '<div class="role-choice-grid"><button type="button" class="role-choice" data-pc="role" data-role="student"><span class="role-choice-icon">🎓</span><strong>I’m a student</strong><span>Discover classmates, find teams and share what you’re learning.</span><b>Continue as student →</b></button>'+
@@ -5318,6 +5334,50 @@ body{padding-bottom:72px!important}
 .auth-card .role-choice-note{font-size:.8rem!important;line-height:1.55!important;color:#94a7c0!important;margin:4px 0 10px!important}
 .auth-card .auth-switch{padding:8px 12px!important;min-height:36px!important;border-radius:999px!important;font-size:.88rem!important;font-weight:750!important;color:#ccfbf1!important;background:transparent!important;border:1px solid rgba(94,234,212,.28)!important;cursor:pointer!important}
 @media(max-width:420px){.auth-card.auth-card-wide{padding:18px 16px!important}.auth-card .auth-topline .auth-logo{width:54px!important;height:54px!important;min-width:54px!important;max-width:54px!important;flex-basis:54px!important}.auth-card .auth-brand .font-display{font-size:1.08rem!important}.auth-card .auth-tour-button{padding:6px 10px!important;font-size:.74rem!important}}
+</style>
+
+<style id="cc-carbon-v6">
+.auth-screen.cc-carbon-screen{background:radial-gradient(600px 400px at 85% 10%,rgba(37,99,235,.28),transparent 60%),linear-gradient(180deg,#07122b,#040918 70%)!important;padding:14px!important}
+.auth-card.cc-carbon{width:min(100%,520px)!important;max-width:520px!important;margin:auto!important;padding:22px 20px 18px!important;background:linear-gradient(180deg,rgba(10,20,48,.96),rgba(5,11,29,.98))!important;border:1px solid rgba(96,140,255,.22)!important;border-radius:28px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;color:#fff!important}
+.cc-carbon .auth-topline{display:flex!important;align-items:flex-start!important;justify-content:space-between!important;gap:12px!important;margin:0 0 26px!important}
+.cc-carbon-brand{display:flex!important;align-items:center!important;gap:10px!important;margin:0!important}
+.cc-carbon .auth-logo{width:52px!important;height:52px!important;min-width:52px!important;border-radius:14px!important;overflow:hidden!important;background:linear-gradient(135deg,#2563eb,#7c3aed)!important;padding:3px!important}
+.cc-carbon .auth-logo img{width:100%!important;height:100%!important;object-fit:contain!important;border-radius:11px!important}
+.cc-carbon-name{font-size:22px!important;line-height:1.02!important;font-weight:850!important;letter-spacing:-.5px!important;color:#fff!important}
+.cc-carbon-tag{font-size:10px!important;color:#8fb0e8!important;margin-top:4px!important;letter-spacing:.2px!important}
+.cc-carbon-tour{display:flex!important;align-items:center!important;gap:8px!important;padding:9px 14px!important;border-radius:12px!important;border:1px solid rgba(125,165,255,.45)!important;background:rgba(15,30,70,.55)!important;color:#eaf1ff!important;font-size:13px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important}
+.cc-carbon-play{display:grid!important;place-items:center!important;width:22px!important;height:22px!important;border-radius:50%!important;background:rgba(59,110,246,.35)!important;color:#9dbdff!important;font-size:10px!important}
+.cc-carbon-h1{font-size:clamp(38px,10vw,52px)!important;line-height:1.04!important;font-weight:850!important;letter-spacing:-1.5px!important;color:#fff!important;margin:0 0 14px!important;text-align:left!important}
+.cc-carbon-h1 span{background:linear-gradient(90deg,#4f8cff,#6d5cff)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.cc-carbon-sub{font-size:16px!important;line-height:1.5!important;color:#a9bde0!important;margin:0 0 20px!important;text-align:left!important}
+.cc-carbon-hero{height:190px!important;border-radius:18px!important;border:1px solid rgba(125,165,255,.35)!important;background-image:linear-gradient(180deg,transparent 35%,rgba(3,8,25,.88)),var(--campus-background-image)!important;background-size:cover!important;background-position:center!important;display:flex!important;align-items:flex-end!important;padding:14px 16px!important;margin:0 0 20px!important}
+.cc-carbon-stats{display:flex!important;align-items:flex-end!important;gap:16px!important;width:100%!important;color:#fff!important}
+.cc-carbon-stats>div{display:flex!important;flex-direction:column!important;gap:2px!important}
+.cc-carbon-stats>div+div{border-left:1px solid rgba(255,255,255,.35)!important;padding-left:16px!important}
+.cc-carbon-stats strong{font-size:18px!important;line-height:1!important}
+.cc-carbon-stats small{font-size:11px!important;color:#dbe7ff!important;white-space:nowrap!important}
+.cc-carbon-loved{margin-left:auto!important;align-items:flex-end!important;border:0!important;padding:0!important}
+.cc-carbon-avatars{display:flex!important}
+.cc-carbon-avatars i{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border-radius:50%!important;border:2px solid #fff!important;background:linear-gradient(135deg,#f59e0b,#ec4899)!important;font-style:normal!important;font-size:18px!important;margin-left:-10px!important}
+.cc-carbon-joining{display:flex!important;justify-content:space-between!important;align-items:baseline!important;gap:10px!important;margin:0 0 12px!important}
+.cc-carbon-joining strong{font-size:16px!important;color:#fff!important}
+.cc-carbon-joining span{font-size:12px!important;color:#8fa8d4!important;text-align:right!important}
+.cc-carbon-grid{display:grid!important;grid-template-columns:1fr 1fr!important;gap:14px!important;margin:0 0 18px!important}
+.cc-carbon-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:left!important;gap:0!important;padding:18px 16px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(17,32,72,.92),rgba(8,17,42,.96))!important;border:1px solid rgba(96,140,255,.35)!important;color:#fff!important;cursor:pointer!important;min-height:0!important}
+.cc-carbon-card .role-choice-icon{display:grid!important;place-items:center!important;width:64px!important;height:64px!important;min-width:64px!important;border-radius:17px!important;font-size:32px!important;margin:0 0 14px!important;background:linear-gradient(145deg,#3b6ef6,#5b3df5)!important;border:0!important;box-shadow:0 12px 26px rgba(59,110,246,.4)!important}
+.cc-carbon-card[data-role="teacher"] .role-choice-icon{background:linear-gradient(145deg,#10b981,#059669)!important;box-shadow:0 12px 26px rgba(16,185,129,.35)!important}
+.cc-carbon-card strong{font-size:20px!important;font-weight:800!important;color:#fff!important;margin:0 0 6px!important}
+.cc-carbon-card>span:not(.role-choice-icon):not(.cc-carbon-checks){font-size:13px!important;line-height:1.45!important;color:#a9bde0!important;margin:0 0 12px!important}
+.cc-carbon-checks{display:flex!important;flex-direction:column!important;gap:7px!important;margin:0 0 16px!important}
+.cc-carbon-checks em{font-style:normal!important;font-size:11.5px!important;color:#c7d6f2!important;white-space:nowrap!important}
+.cc-carbon-continue{margin-top:auto!important;width:100%!important;text-align:center!important;padding:11px 8px!important;border-radius:999px!important;border:1px solid rgba(125,165,255,.5)!important;color:#fff!important;font-size:14px!important;font-weight:700!important;background:transparent!important}
+.cc-carbon-continue-blue{background:linear-gradient(90deg,#2f6bff,#4f7cff)!important;border-color:transparent!important}
+.cc-carbon-signin{text-align:center!important;font-size:14px!important;color:#a9bde0!important;margin:0 0 14px!important}
+.cc-carbon-signin button{background:none!important;border:0!important;color:#4f8cff!important;font-weight:800!important;font-size:14px!important;cursor:pointer!important;padding:0!important}
+.cc-carbon-create{width:100%!important;padding:14px!important;border-radius:14px!important;border:1px solid rgba(125,165,255,.4)!important;background:rgba(15,30,70,.45)!important;color:#fff!important;font-size:15px!important;font-weight:700!important;cursor:pointer!important;margin:0 0 10px!important}
+.cc-carbon-guest{display:block!important;margin:0 auto 12px!important;background:none!important;border:0!important;color:#8fb0e8!important;font-size:13px!important;font-weight:700!important;cursor:pointer!important}
+.cc-carbon-terms{text-align:center!important;font-size:12px!important;line-height:1.6!important;color:#7f95bd!important;margin:0!important}
+@media(max-width:420px){.auth-card.cc-carbon{padding:18px 14px 14px!important;border-radius:22px!important}.cc-carbon-hero{height:160px!important}.cc-carbon-stats{gap:10px!important}.cc-carbon-stats>div+div{padding-left:10px!important}.cc-carbon-card{padding:14px 12px!important}.cc-carbon-card .role-choice-icon{width:54px!important;height:54px!important;min-width:54px!important;font-size:27px!important}.cc-carbon-checks em{white-space:normal!important}.cc-carbon-name{font-size:19px!important}}
 </style>
 </body>
 </html>
