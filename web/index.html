@@ -4873,13 +4873,6 @@ function homeHtml() {
             '<p class="cc-carbon-terms">By continuing, you agree to our<br><u>Terms of Service</u> and <u>Privacy Policy</u></p>' +
             '</div></section>';
         }
-        return '<section class="auth-screen"><div class="auth-stars"></div><div class="auth-card auth-card-wide">'+
-            '<div class="auth-topline">'+brand+'<button type="button" class="auth-tour-button" data-action="take-tour">▶ Take a Tour</button></div>'+
-            '<p class="hero-kicker" style="color:#9c96ff">WELCOME TO CAMPUSCONNECT</p><h1 class="auth-title">How will you use CampusConnect?</h1><p class="auth-sub">Choose the role that best describes you. We’ll tailor your account and profile experience to match.</p>'+
-            '<div class="role-choice-grid"><button type="button" class="role-choice" data-pc="role" data-role="student"><span class="role-choice-icon">🎓</span><strong>I’m a student</strong><span>Discover classmates, find teams and share what you’re learning.</span><b>Continue as student →</b></button>'+
-            '<button type="button" class="role-choice" data-pc="role" data-role="teacher"><span class="role-choice-icon">📚</span><strong>I’m a teacher</strong><span>Share your academic expertise, research interests and opportunities.</span><b>Continue as teacher →</b></button></div>'+
-            '<p class="role-choice-note">You can create a new account or log in after choosing your role. Roles are self-selected and are not verified yet.</p><button class="auth-switch" type="button" data-action="guest-login">Continue as Guest →</button></div></section>';
-        }
         return '<section class="auth-screen"><div class="auth-stars"></div><div class="auth-card">'+
           '<div class="auth-topline">'+brand+'<button type="button" class="auth-tour-button" data-action="take-tour">▶ Take a Tour</button></div>'+
           '<button type="button" class="auth-back" data-pc="role-back">← Change role</button><p class="role-context">'+roleName+' account</p>'+
@@ -5379,5 +5372,6 @@ body{padding-bottom:72px!important}
 .cc-carbon-terms{text-align:center!important;font-size:12px!important;line-height:1.6!important;color:#7f95bd!important;margin:0!important}
 @media(max-width:420px){.auth-card.cc-carbon{padding:18px 14px 14px!important;border-radius:22px!important}.cc-carbon-hero{height:160px!important}.cc-carbon-stats{gap:10px!important}.cc-carbon-stats>div+div{padding-left:10px!important}.cc-carbon-card{padding:14px 12px!important}.cc-carbon-card .role-choice-icon{width:54px!important;height:54px!important;min-width:54px!important;font-size:27px!important}.cc-carbon-checks em{white-space:normal!important}.cc-carbon-name{font-size:19px!important}}
 </style>
+<style id="cc-carbon-fix">.auth-screen.cc-carbon-screen{position:relative!important;z-index:2!important}.auth-card.cc-carbon{position:relative!important;z-index:3!important}body.auth-mode #cc-bottomnav{display:none!important}</style>
 </body>
 </html>
