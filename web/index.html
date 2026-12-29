@@ -4805,6 +4805,7 @@ function homeHtml() {
         var rawId = el.getAttribute("data-id");
         switch (el.getAttribute("data-pc")) {
           case "mode": pc.mode = pc.mode === "login" ? "register" : "login"; pc.error = ""; render(); break;
+          case "create-account": pc.roleChoice = el.getAttribute("data-role")==="teacher"?"teacher":"student"; pc.mode="register"; pc.error=""; render(); break;
           case "role": pc.roleChoice = el.getAttribute("data-role")==="teacher"?"teacher":"student"; pc.mode="login"; pc.error=""; render(); break;
           case "role-back": pc.roleChoice=null; pc.error=""; render(); break;
           case "auth": pc.open = null; pcAct("POST", pc.mode === "register" ? "/api/auth/register" : "/api/auth/login", { username: pcVal("pc-user"), password: document.getElementById("pc-pass").value, name: pcVal("pc-name") }); break;
@@ -4868,7 +4869,7 @@ function homeHtml() {
             '<button type="button" class="role-choice cc-carbon-card" data-pc="role" data-role="student"><span class="role-choice-icon">\ud83c\udf93</span><strong>Student</strong><span>Explore clubs, events, resources &amp; more.</span><span class="cc-carbon-checks"><em>\u2713 Discover campus life</em><em>\u2713 Join groups &amp; events</em></span><b class="cc-carbon-continue cc-carbon-continue-blue">Continue \u2192</b></button>' +
             '<button type="button" class="role-choice cc-carbon-card" data-pc="role" data-role="teacher"><span class="role-choice-icon">\ud83d\udcda</span><strong>Teacher</strong><span>Share resources, manage classes &amp; connect.</span><span class="cc-carbon-checks"><em>\u2713 Create &amp; manage classes</em><em>\u2713 Connect with students</em></span><b class="cc-carbon-continue">Continue \u2192</b></button></div>' +
             '<p class="cc-carbon-signin">Already have an account? <button type="button" data-pc="role" data-role="student">Sign In</button></p>' +
-            '<button type="button" class="cc-carbon-create" data-pc="role" data-role="student">\ud83d\udc64\u2795 Create an Account</button>' +
+            '<button type="button" class="cc-carbon-create" data-pc="create-account" data-role="student">\ud83d\udc64\u2795 Create an Account</button>' +
             '<button class="auth-switch cc-carbon-guest" type="button" data-action="guest-login">Continue as Guest \u2192</button>' +
             '<p class="cc-carbon-terms">By continuing, you agree to our<br><u>Terms of Service</u> and <u>Privacy Policy</u></p>' +
             '</div></section>';
@@ -4884,6 +4885,7 @@ function homeHtml() {
           (registering ? '<input class="auth-field" id="pc-confirm-pass" type="password" placeholder="Confirm password" autocomplete="new-password" required minlength="6" />' : '') +
           '<button class="auth-submit" type="submit">' + (registering ? 'Create '+roleName.toLowerCase()+' account →' : 'Log in →') + '</button></form>' +
           '<button class="auth-switch" type="button" data-pc="mode">' + (registering ? 'Already have an account? Log in' : 'New to CampusConnect? Create an account') + '</button>' +
+          (!registering ? '<p class="cc-forgot-hint">Forgot password? Contact the CampusConnect admin (Jayed) to reset it.</p>' : '') +
           (!registering ? '<button class="auth-switch" type="button" data-action="guest-login" style="margin-top:.5rem;color:#fff;font-weight:700">Continue as Guest →</button>' : '') + '</div></section>';
       }
       function loadAdminPanel() {
@@ -5509,5 +5511,98 @@ body.cc-light .auth-card.cc-carbon .cc-carbon-create,body.cc-light .auth-card.cc
 body.cc-light .auth-card.cc-carbon .cc-carbon-guest{color:#a9c2f0!important}
 body.cc-light .auth-card.cc-carbon .cc-carbon-signin button{color:#6ea8ff!important}
 </style>
+
+<style id="cc-audit-fix-v11">
+/* login contrast dark */
+body:not(.cc-light) .auth-card:not(.cc-carbon){background:linear-gradient(180deg,rgba(10,20,48,.97),rgba(5,11,29,.98))!important;color:#f4f7ff!important}
+body:not(.cc-light) .auth-card:not(.cc-carbon) .auth-title,body:not(.cc-light) .auth-card:not(.cc-carbon) h1{color:#fff!important}
+body:not(.cc-light) .auth-card:not(.cc-carbon) .auth-sub{color:#b9c9e6!important}
+body:not(.cc-light) .auth-card:not(.cc-carbon) .role-context{color:#93c5fd!important;border-color:rgba(125,165,255,.5)!important;background:rgba(59,130,246,.14)!important}
+body:not(.cc-light) .auth-card:not(.cc-carbon) .auth-back,body:not(.cc-light) .auth-card:not(.cc-carbon) .auth-switch{color:#bfdbfe!important}
+body:not(.cc-light) .auth-card:not(.cc-carbon) .font-display{color:#fff!important}
+.cc-forgot-hint{font-size:.82rem;color:#93a9d4!important;text-align:center;margin:10px 0 2px}
+body.cc-light .cc-forgot-hint{color:#475569!important}
+/* search/chips tokens, no cream */
+.cc-main .discover-search .input{background:#08122c!important;color:#fff!important;border:1px solid rgba(125,165,255,.4)!important}
+.cc-main .discover-search .input::placeholder{color:#7d8fb8!important}
+.cc-main .discover-search-icon{color:#93c5fd!important}
+.cc-main .pill-toggle{background:rgba(15,30,70,.7)!important;color:#dbeafe!important;border:1px solid rgba(125,165,255,.35)!important}
+.cc-main .pill-toggle[aria-pressed="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important}
+.cc-main .discover-result-count{background:rgba(59,130,246,.16)!important;color:#bfdbfe!important}
+body.cc-light .cc-main .discover-search .input{background:#fff!important;color:#0f172a!important;border-color:#a5b4fc!important}
+body.cc-light .cc-main .discover-search .input::placeholder{color:#64748b!important}
+body.cc-light .cc-main .pill-toggle{background:#e0e7ff!important;color:#1e3a8a!important;border-color:#c7d2fe!important}
+body.cc-light .cc-main .pill-toggle[aria-pressed="true"]{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important}
+body.cc-light .cc-main .discover-result-count{background:#dbeafe!important;color:#1e40af!important}
+body.cc-light .cc-main .discover-filter-checks label,body.cc-light .cc-main .discover-filter-checks span{color:#334155!important}
+/* bottom nav not clipped */
+#cc-bottomnav{bottom:calc(10px + env(safe-area-inset-bottom))!important;border-radius:18px!important;border:1px solid rgba(125,165,255,.35)!important;box-shadow:0 14px 36px rgba(0,0,0,.45)!important;padding:8px 6px!important}
+body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+/* guest discover value */
+.cc-guest-value{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.cc-guest-value button{border-radius:999px!important}
+#cc-cgpa-out.cc-invalid{color:#fda4af!important;font-weight:700}
+body.cc-light #cc-cgpa-out.cc-invalid{color:#be123c!important}
+</style>
+<script id="cc-audit-fix-v11-js">
+(function(){
+ function isGuest(){return !!document.querySelector('[data-action="guest-exit"]')}
+ // theme persist: stored choice wins, re-apply if anything flips it
+ function applyTheme(){var t=null;try{t=localStorage.getItem('cc-theme')}catch(e){}
+   if(t==='light')document.body.classList.add('cc-light');
+   else if(t==='dark')document.body.classList.remove('cc-light');}
+ applyTheme();
+ new MutationObserver(function(){var t=null;try{t=localStorage.getItem('cc-theme')}catch(e){}
+   if(t&&(t==='light')!==document.body.classList.contains('cc-light'))applyTheme();})
+   .observe(document.body,{attributes:true,attributeFilter:['class']});
+ // guest Home stays in app
+ document.querySelectorAll('[data-cc-nav]').forEach(function(b){
+   b.addEventListener('click',function(ev){
+     if(b.getAttribute('data-cc-nav')==='home'&&isGuest()){
+       ev.preventDefault();ev.stopImmediatePropagation();
+       var d=document.querySelector('.cc-side-nav [data-tab="discover"]');if(d)d.click();
+       window.scrollTo({top:0,behavior:'smooth'});
+       document.querySelectorAll('[data-cc-nav]').forEach(function(x){x.classList.toggle('cc-nav-active',x===b)});
+     }},true);});
+ // CGPA validation 0-4.00, flag invalid
+ var cg=document.getElementById('cc-cgpa-btn');
+ if(cg)cg.onclick=function(){
+   var raw=document.getElementById('cc-cgpa-in').value.split(',').map(function(x){return x.trim()}).filter(Boolean);
+   var out=document.getElementById('cc-cgpa-out'),bad=[],vals=[];
+   raw.forEach(function(x){var n=Number(x);if(isNaN(n)||n<0||n>4)bad.push(x);else vals.push(n)});
+   if(bad.length){out.className='cc-invalid';out.textContent='Invalid grade(s): '+bad.join(', ')+' — each grade must be between 0 and 4.00.';return}
+   out.className='';out.textContent=vals.length?('CGPA: '+(vals.reduce(function(a,b){return a+b},0)/vals.length).toFixed(2)):'Enter grades like 3.75, 3.50, 4.00';};
+ function tick(){
+   applyTheme();
+   var guest=isGuest();
+   // hide Joined filter for guests
+   var j=document.querySelector('input[data-discover-filter="joined"]');
+   if(j){var lab=j.closest('label');if(lab)lab.style.display=guest?'none':'';if(guest&&j.checked)j.click();}
+   // sidebar Home/Discover/Tools labels for guest
+   var nav=document.querySelector('.cc-side-nav');
+   if(nav&&guest&&!nav.querySelector('.cc-guest-side')){
+     var home=document.createElement('button');home.type='button';home.className='cc-guest-side';
+     home.innerHTML='<span aria-hidden="true">🏠</span><span>Home</span>';
+     home.onclick=function(){var d=nav.querySelector('[data-tab="discover"]');if(d)d.click();window.scrollTo({top:0,behavior:'smooth'})};
+     nav.insertBefore(home,nav.firstChild);
+     var tools=document.createElement('button');tools.type='button';tools.className='cc-guest-side';
+     tools.innerHTML='<span aria-hidden="true">🧰</span><span>Tools</span>';
+     tools.onclick=function(){var t=document.getElementById('cc-tools');if(t)t.classList.add('open')};
+     nav.appendChild(tools);
+   }
+   // guest empty-state value actions
+   var empty=document.querySelector('.discover-empty');
+   if(empty&&guest&&!empty.querySelector('.cc-guest-value')){
+     var div=document.createElement('div');div.className='cc-guest-value';
+     div.innerHTML='<button type="button" class="btn-ghost" data-cc-gv="tools">🧰 Explore Campus Tools</button><button type="button" class="btn-ghost" data-cc-gv="tour">▶ Take the Tour</button>';
+     empty.appendChild(div);
+     div.querySelector('[data-cc-gv="tools"]').onclick=function(){var t=document.getElementById('cc-tools');if(t)t.classList.add('open')};
+     div.querySelector('[data-cc-gv="tour"]').onclick=function(){var f=document.getElementById('cc-onboarding');if(f)f.hidden=false};
+   }
+ }
+ new MutationObserver(function(){tick()}).observe(document.body,{childList:true,subtree:true});
+ tick();
+})();
+</script>
 </body>
 </html>

@@ -92,7 +92,7 @@ function next(){if(index<4){index++;render()}else{window.parent.postMessage(
 );}} 
 function back(){if(index>0){index--;render()}}
 document.getElementById('next').addEventListener('click',next);document.getElementById('back').addEventListener('click',back);
-document.getElementById('skip').addEventListener('click',()=>{index=4;render()});
+document.getElementById('skip').addEventListener('click',()=>{window.parent.postMessage({type:'cc-onboarding-finished'},'*')});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 render();
 </script>
