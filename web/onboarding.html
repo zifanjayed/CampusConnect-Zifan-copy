@@ -95,4 +95,17 @@ document.getElementById('next').addEventListener('click',next);document.getEleme
 document.getElementById('skip').addEventListener('click',()=>{index=4;render()});
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
 render();
-</script></body></html>
+</script>
+<style id="cc-navy-recolor-v8">
+html,body{background:#050b1e!important;color:#f4f7ff!important}
+body::before,body::after{background:radial-gradient(900px 600px at 85% 0%,rgba(59,130,246,.28),transparent 60%),linear-gradient(180deg,rgba(5,11,30,.55),rgba(5,11,30,.92))!important}
+h1,h2,h3{color:#fff!important}
+h1 em,h1 span,h2 em,.accent{color:#60a5fa!important}
+p{color:#c7d6f5!important}
+button{color:#fff!important}
+button:last-of-type,.next,.cta{background:linear-gradient(90deg,#2563eb,#7c3aed)!important;color:#fff!important;border-color:rgba(147,197,253,.5)!important}
+[class*="chip"],[class*="pill"],[class*="tag"]{background:rgba(15,30,70,.65)!important;color:#dbeafe!important;border-color:rgba(125,165,255,.35)!important}
+[class*="dot"].active,[class*="progress"]>*:first-child{background:#3b82f6!important}
+*{border-color:rgba(125,165,255,.28)}
+</style>
+</body></html>
