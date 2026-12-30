@@ -5612,5 +5612,64 @@ body.cc-light #cc-cgpa-out.cc-invalid{color:#be123c!important}
 body.cc-light .cc-create-inside span{color:#475569}
 body.cc-light .cc-create-inside-btn{color:#1d4ed8;background:#eff6ff}
 </style>
+
+<style id="cc-home-hero-navy-v14">
+/* Logged-in Home hero: navy/blue welcome palette (beat legacy green/gold/cream high-specificity rules) */
+.cc-main .home-dashboard .home-welcome{
+ background-image:linear-gradient(90deg,rgba(5,11,30,.97) 0%,rgba(10,20,48,.93) 43%,rgba(13,27,64,.72) 68%,rgba(10,20,48,.42) 100%),var(--campus-background-image)!important;
+ background-color:#050b1e!important;border:1px solid rgba(125,165,255,.34)!important;
+ box-shadow:0 16px 38px rgba(2,6,20,.45),inset 0 1px rgba(255,255,255,.09)!important}
+.cc-main .home-dashboard .home-welcome:before{background:linear-gradient(180deg,#3b82f6,#8b5cf6 58%,rgba(139,92,246,0))!important}
+.cc-main .home-dashboard .home-welcome:after{background:linear-gradient(180deg,transparent,rgba(147,197,253,.45),transparent)!important;box-shadow:18px 0 0 rgba(147,197,253,.12),36px 0 0 rgba(147,197,253,.07)!important}
+.cc-main .home-dashboard .home-welcome .home-eyebrow{color:#93c5fd!important}
+.cc-main .home-dashboard .home-welcome .home-eyebrow:before{background:#3b82f6!important}
+.cc-main .home-dashboard .home-welcome h1{color:#fff!important}
+.cc-main .home-dashboard .home-welcome p{color:#c7d6f5!important}
+.cc-main .home-dashboard .home-welcome .home-actions .home-primary{
+ color:#fff!important;background:linear-gradient(90deg,#2563eb,#7c3aed)!important;
+ border:1px solid rgba(147,197,253,.5)!important;box-shadow:0 10px 24px rgba(59,130,246,.35)!important}
+.cc-main .home-dashboard .home-welcome .home-actions .home-secondary{
+ color:#dbeafe!important;background:rgba(15,30,70,.55)!important;border:1px solid rgba(125,165,255,.45)!important}
+.cc-main .home-dashboard .home-welcome .home-actions button:hover{box-shadow:0 12px 26px rgba(37,99,235,.35)!important}
+/* stat tiles: navy glass, not cream */
+.cc-main .home-dashboard .home-welcome .home-stat{
+ color:#f4f7ff!important;background:linear-gradient(160deg,rgba(59,130,246,.16),rgba(13,24,56,.88) 55%)!important;
+ border:1px solid rgba(125,165,255,.32)!important;box-shadow:0 10px 24px rgba(2,6,20,.35),inset 0 1px rgba(255,255,255,.08)!important}
+.cc-main .home-dashboard .home-welcome .home-stat strong{color:#fff!important}
+.cc-main .home-dashboard .home-welcome .home-stat span{color:#a9b8d8!important}
+.cc-main .home-dashboard .home-welcome .home-stat:hover{border-color:rgba(147,197,253,.6)!important;background:linear-gradient(160deg,rgba(59,130,246,.24),rgba(13,24,56,.92) 55%)!important}
+.cc-main .home-dashboard .home-welcome .home-stat:hover strong{color:#93c5fd!important}
+/* Complete profile prompt + button */
+.cc-main .home-dashboard .home-profile-prompt{
+ background:linear-gradient(160deg,rgba(59,130,246,.10),rgba(13,24,56,.96) 45%)!important;
+ border:1px solid rgba(125,165,255,.28)!important;color:#f4f7ff!important;box-shadow:0 12px 32px rgba(0,0,0,.35)!important}
+.cc-main .home-dashboard .home-profile-prompt strong{color:#fff!important}
+.cc-main .home-dashboard .home-profile-prompt p{color:#a9b8d8!important}
+.cc-main .home-dashboard .home-profile-prompt .btn-primary{
+ color:#fff!important;background:linear-gradient(90deg,#2563eb,#7c3aed)!important;
+ border:1px solid rgba(147,197,253,.5)!important;box-shadow:0 8px 20px rgba(59,130,246,.35)!important}
+body.cc-light .cc-main .home-dashboard .home-profile-prompt{background:#fff!important;border-color:#c7d2fe!important;color:#0f172a!important}
+body.cc-light .cc-main .home-dashboard .home-profile-prompt strong{color:#0f172a!important}
+body.cc-light .cc-main .home-dashboard .home-profile-prompt p{color:#475569!important}
+/* Login: breathing room between Log in and Create account */
+.auth-card .cc-create-inside{margin-top:24px!important;gap:10px!important}
+.auth-card .auth-submit{margin-bottom:2px!important}
+.auth-card .auth-switch{margin-top:16px!important}
+/* Topbar: bell aligned with account pill, not hugging the corner */
+.cc-main .cc-topbar{display:flex!important;align-items:center!important;gap:10px!important;padding:8px 14px!important}
+.cc-main .cc-topbar-actions{display:flex!important;align-items:center!important;gap:10px!important;margin-left:auto!important;flex:0 0 auto!important}
+.cc-main .cc-topbar-account{display:flex!important;align-items:center!important;min-height:42px!important;margin:0!important}
+.cc-main .cc-topbar-avatar{background:linear-gradient(135deg,#2563eb,#7c3aed)!important;color:#fff!important}
+.cc-main .cc-notification-wrap{position:relative!important;flex:0 0 auto!important;align-self:center!important;margin:0!important}
+.cc-main .cc-notification-trigger{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;min-height:42px!important;padding:0!important;margin:0!important;border-radius:999px!important}
+.cc-main .cc-notification-dot{border-color:#050b1e!important}
+.cc-main .cc-notification-panel{background:linear-gradient(155deg,#0d1838,#050b1e)!important;border:1px solid rgba(125,165,255,.3)!important}
+@media(max-width:640px){
+ .cc-main .cc-topbar{padding:7px 12px!important;gap:8px!important}
+ .cc-main .cc-topbar-actions{gap:8px!important}
+ .cc-main .cc-notification-trigger{width:40px!important;height:40px!important;min-height:40px!important}
+ .cc-main .cc-topbar-account{min-height:40px!important}
+}
+</style>
 </body>
 </html>
