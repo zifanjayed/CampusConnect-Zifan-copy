@@ -4806,6 +4806,7 @@ function homeHtml() {
         switch (el.getAttribute("data-pc")) {
           case "mode": pc.mode = pc.mode === "login" ? "register" : "login"; pc.error = ""; render(); break;
           case "create-account": pc.roleChoice = el.getAttribute("data-role")==="teacher"?"teacher":"student"; pc.mode="register"; pc.error=""; render(); break;
+          case "register-role": { var draftUser = pcVal("pc-user"), draftName = pcVal("pc-name"); pc.roleChoice = el.getAttribute("data-role")==="teacher"?"teacher":"student"; pc.mode="register"; pc.error=""; render(); var uEl=document.getElementById("pc-user"), nEl=document.getElementById("pc-name"); if(uEl) uEl.value=draftUser; if(nEl) nEl.value=draftName; break; }
           case "role": pc.roleChoice = el.getAttribute("data-role")==="teacher"?"teacher":"student"; pc.mode="login"; pc.error=""; render(); break;
           case "role-back": pc.roleChoice=null; pc.error=""; render(); break;
           case "auth": pc.open = null; pcAct("POST", pc.mode === "register" ? "/api/auth/register" : "/api/auth/login", { username: pcVal("pc-user"), password: document.getElementById("pc-pass").value, name: pcVal("pc-name") }); break;
@@ -4855,7 +4856,13 @@ function homeHtml() {
       var TABS = [["home", "Home"], ["discover", "Discover"], ["people", "People"], ["chat", "Chat"], ["activity", "Activity"], ["profile", "Profile"]];
       function authPageHtml() {
         var registering = pc.mode === "register";
-        var roleName = pc.roleChoice === "teacher" ? "Teacher" : "Student";
+        var isTeacher = pc.roleChoice === "teacher";
+        var roleName = isTeacher ? "Teacher" : "Student";
+        var roleToggle = '<div class="cc-role-toggle-wrap"><span class="cc-role-toggle-label">I am joining as</span>' +
+          '<div class="cc-role-toggle" role="group" aria-label="Choose account type">' +
+          '<button type="button" class="cc-role-toggle-btn cc-role-student' + (!isTeacher ? ' is-active' : '') + '" data-pc="register-role" data-role="student" aria-pressed="' + (!isTeacher) + '"><span class="cc-role-toggle-icon">\ud83c\udf93</span><span>Student</span>' + (!isTeacher ? '<span class="cc-role-toggle-check">\u2713</span>' : '') + '</button>' +
+          '<button type="button" class="cc-role-toggle-btn cc-role-teacher' + (isTeacher ? ' is-active' : '') + '" data-pc="register-role" data-role="teacher" aria-pressed="' + isTeacher + '"><span class="cc-role-toggle-icon">\ud83d\udcda</span><span>Teacher</span>' + (isTeacher ? '<span class="cc-role-toggle-check">\u2713</span>' : '') + '</button>' +
+          '</div><p class="cc-role-toggle-hint">' + (isTeacher ? 'For DIU faculty \u2014 share resources, manage classes &amp; connect with students.' : 'For DIU students \u2014 discover clubs, events, groups &amp; study circles.') + '</p></div>';
         var brand = '<div class="auth-brand"><div class="auth-logo"><img src="/assets/campusconnect-logo.webp" alt="CampusConnect" /></div><div><div class="font-display" style="font-size:1.2rem;font-weight:900">CampusConnect</div><div style="font-size:.72rem;color:#aab3ca;letter-spacing:.12em;text-transform:uppercase">Your campus. Your community.</div></div></div>';
         if (!pc.roleChoice) {
           var brandCarbon = '<div class="auth-brand cc-carbon-brand"><div class="auth-logo"><img src="/assets/campusconnect-logo.webp" alt="CampusConnect" /></div><div><div class="cc-carbon-name">Campus<br>Connect</div><div class="cc-carbon-tag">Learn \u2022 Connect \u2022 Belong</div></div></div>';
@@ -4879,8 +4886,8 @@ function homeHtml() {
           '<button type="button" class="auth-back" data-pc="role-back">← Change role</button><p class="role-context">'+roleName+' account</p>'+
           '<p class="hero-kicker" style="color:#9c96ff">WELCOME TO YOUR CAMPUS</p><h1 class="auth-title">' + (registering ? 'Create your account.' : 'Welcome back.') + '</h1><p class="auth-sub">' + (registering ? 'Set up your '+roleName.toLowerCase()+' account to join the campus community.' : 'Sign in to continue as a '+roleName.toLowerCase()+'.') + '</p>' +
           (pc.error ? '<p class="auth-error" role="alert">' + esc(pc.error) + '</p>' : '') +
-          '<form id="auth-form"><input class="auth-field" id="pc-user" placeholder="Username" autocomplete="username" required maxlength="20" />' +
-          (registering ? '<input class="auth-field" id="pc-name" placeholder="Your full name" autocomplete="name" required maxlength="80" />' : '') +
+          '<form id="auth-form">' + (registering ? roleToggle : '') + '<input class="auth-field" id="pc-user" placeholder="' + (registering ? (isTeacher ? 'Username (e.g. prof.rahman)' : 'Username (e.g. jayed69)') : 'Username') + '" autocomplete="username" required maxlength="20" />' +
+          (registering ? '<input class="auth-field" id="pc-name" placeholder="' + (isTeacher ? 'Your full name (e.g. Dr. Rahman)' : 'Your full name') + '" autocomplete="name" required maxlength="80" />' : '') +
           '<input class="auth-field" id="pc-pass" type="password" placeholder="Password (at least 6 characters)" autocomplete="' + (registering ? 'new-password' : 'current-password') + '" required minlength="6" />' +
           (registering ? '<input class="auth-field" id="pc-confirm-pass" type="password" placeholder="Confirm password" autocomplete="new-password" required minlength="6" />' : '') +
           '<button class="auth-submit" type="submit">' + (registering ? 'Create '+roleName.toLowerCase()+' account →' : 'Log in →') + '</button></form>' +
@@ -5669,6 +5676,26 @@ body.cc-light .cc-main .home-dashboard .home-profile-prompt p{color:#475569!impo
  .cc-main .cc-topbar-actions{gap:8px!important}
  .cc-main .cc-notification-trigger{width:40px!important;height:40px!important;min-height:40px!important}
  .cc-main .cc-topbar-account{min-height:40px!important}
+}
+</style>
+<style id="cc-register-role-toggle-v15">
+/* Register: Student/Teacher role switch at top of the create-account form */
+.auth-card .cc-role-toggle-wrap{margin:18px 0 4px}
+.auth-card .cc-role-toggle-label{display:block;margin:0 0 8px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd}
+.auth-card .cc-role-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:999px;background:rgba(10,20,48,.72);border:1px solid rgba(125,165,255,.32);box-shadow:inset 0 1px rgba(255,255,255,.06),0 10px 26px rgba(2,6,20,.35)}
+.auth-card .cc-role-toggle-btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 12px;border:0;border-radius:999px;background:transparent;color:#a9b8d8;font-size:.98rem;font-weight:800;cursor:pointer;transition:background .18s ease,color .18s ease,box-shadow .18s ease,transform .18s ease}
+.auth-card .cc-role-toggle-btn:hover{color:#fff;background:rgba(59,130,246,.14)}
+.auth-card .cc-role-toggle-btn:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+.auth-card .cc-role-toggle-btn .cc-role-toggle-icon{font-size:1.15rem;line-height:1}
+.auth-card .cc-role-toggle-btn .cc-role-toggle-check{display:grid;place-items:center;width:19px;height:19px;border-radius:999px;background:rgba(255,255,255,.24);color:#fff;font-size:.72rem;font-weight:900}
+.auth-card .cc-role-toggle-btn.cc-role-student.is-active{color:#fff;background:linear-gradient(90deg,#2563eb,#7c3aed);box-shadow:0 8px 22px rgba(59,130,246,.42)}
+.auth-card .cc-role-toggle-btn.cc-role-teacher.is-active{color:#fff;background:linear-gradient(90deg,#0d9488,#16a34a);box-shadow:0 8px 22px rgba(20,184,166,.38)}
+.auth-card .cc-role-toggle-hint{margin:9px 2px 0;font-size:.85rem;line-height:1.45;color:#a9b8d8}
+body.cc-light .auth-card .cc-role-toggle{background:rgba(10,20,48,.72);border-color:rgba(125,165,255,.32)}
+body.cc-light .auth-card .cc-role-toggle-hint{color:#a9b8d8}
+@media(max-width:420px){
+ .auth-card .cc-role-toggle-btn{min-height:46px;padding:9px 8px;font-size:.92rem;gap:6px}
+ .auth-card .cc-role-toggle-btn .cc-role-toggle-icon{font-size:1.05rem}
 }
 </style>
 </body>
