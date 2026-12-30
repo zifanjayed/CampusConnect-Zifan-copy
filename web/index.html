@@ -5699,38 +5699,42 @@ body.cc-light .auth-card .cc-role-toggle-hint{color:#a9b8d8}
 }
 </style>
 
-<style id="cc-ny2027-style">
-.cc-ny2027{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#07122b,#0b1e4b 60%,#1e1b4b);border:1px solid rgba(96,140,255,.35);box-shadow:0 14px 34px rgba(0,0,0,.35);color:#fff;text-align:left}
-.cc-ny2027 img{width:54px;height:72px;object-fit:cover;border-radius:12px;flex:0 0 auto;border:1px solid rgba(147,197,253,.45)}
-.cc-ny2027-copy{flex:1;min-width:0}
-.cc-ny2027-copy strong{display:block;font-size:16px;line-height:1.2;color:#fff}
-.cc-ny2027-copy span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:#b9cdf5}
-.cc-ny2027-close{flex:0 0 auto;width:32px;height:32px;border-radius:999px;border:1px solid rgba(147,197,253,.4);background:rgba(15,30,70,.6);color:#dbeafe;font-size:16px;line-height:1;cursor:pointer}
-.cc-main>.cc-ny2027{margin:14px 16px 4px}
-@media(max-width:520px){.cc-ny2027{gap:11px;padding:10px 12px}.cc-ny2027 img{width:46px;height:62px}.cc-ny2027-copy strong{font-size:14.5px}}
+<style id="cc-ny2027-splash-style">
+.cc-ny2027-splash{position:fixed;inset:0;z-index:99999;background:#050b1e;cursor:pointer;opacity:1;transition:opacity .55s ease;overflow:hidden}
+.cc-ny2027-splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;animation:ccNyZoom 3.2s ease-out forwards}
+@keyframes ccNyZoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.cc-ny2027-splash::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(to top,rgba(5,11,30,.88),rgba(5,11,30,0));pointer-events:none}
+.cc-ny2027-splash-hint{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));z-index:2;text-align:center;color:#dbeafe;font:600 13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 2px 14px rgba(0,0,0,.7);animation:ccNyPulse 1.4s ease-in-out infinite}
+@keyframes ccNyPulse{0%,100%{opacity:.55}50%{opacity:1}}
+.cc-ny2027-splash-bar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));z-index:2;width:min(180px,44vw);height:3px;border-radius:999px;background:rgba(219,234,254,.25);overflow:hidden}
+.cc-ny2027-splash-bar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#8b5cf6);animation:ccNyBar 3s linear forwards}
+@keyframes ccNyBar{from{width:0}to{width:100%}}
+.cc-ny2027-splash.cc-ny2027-hide{opacity:0;pointer-events:none}
+@media(min-width:760px){.cc-ny2027-splash img{object-fit:contain}}
 </style>
-<script id="cc-ny2027-script">
+<script id="cc-ny2027-splash-script">
 (function(){
-  var KEY='cc-ny2027-dismissed';
-  function dismissed(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
-  function make(){
-    var d=document.createElement('div');d.className='cc-ny2027';d.setAttribute('role','region');d.setAttribute('aria-label','New Year 2027 announcement');
-    d.innerHTML='<img src="/assets/new-year-2027.svg" alt="CampusConnect New Year 2027"><div class="cc-ny2027-copy"><strong>🎆 2027, we\u2019re coming. CampusConnect DIU</strong><span>Registration 1\u20139 January \u00b7 Classes start 10 January. New year, new logo, same mission 🎓</span></div><button type="button" class="cc-ny2027-close" aria-label="Dismiss New Year banner">\u00d7</button>';
-    d.querySelector('.cc-ny2027-close').addEventListener('click',function(){try{localStorage.setItem(KEY,'1')}catch(e){}document.querySelectorAll('.cc-ny2027').forEach(function(x){x.remove()})});
-    return d;
+  var KEY='cc-ny2027-splash-seen';
+  try{if(sessionStorage.getItem(KEY)==='1')return;sessionStorage.setItem(KEY,'1')}catch(e){}
+  var d=document.createElement('div');
+  d.className='cc-ny2027-splash';
+  d.setAttribute('role','button');
+  d.setAttribute('aria-label','CampusConnect New Year 2027 welcome. Tap to continue.');
+  d.innerHTML='<img src="/assets/new-year-2027.svg" alt="2027, we\u2019re coming. CampusConnect DIU. Registration 1\u20139 January, classes start 10 January."><div class="cc-ny2027-splash-hint">Tap to continue</div><div class="cc-ny2027-splash-bar"><i></i></div>';
+  var prevOverflow=document.documentElement.style.overflow;
+  document.documentElement.style.overflow='hidden';
+  var gone=false;
+  function hide(){
+    if(gone)return;gone=true;
+    d.classList.add('cc-ny2027-hide');
+    document.documentElement.style.overflow=prevOverflow;
+    setTimeout(function(){if(d.parentNode)d.remove()},600);
   }
-  function place(){
-    if(dismissed())return;
-    var card=document.querySelector('.auth-card.cc-carbon');
-    if(card&&!card.querySelector('.cc-ny2027'))card.insertBefore(make(),card.firstChild);
-    var main=document.querySelector('.cc-main');
-    if(main&&!main.querySelector(':scope > .cc-ny2027')){
-      var bar=main.querySelector(':scope > .cc-topbar');
-      if(bar)bar.insertAdjacentElement('afterend',make());
-    }
-  }
-  new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+  d.addEventListener('click',hide);
+  d.addEventListener('touchstart',hide,{passive:true});
+  document.addEventListener('keydown',function onKey(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){document.removeEventListener('keydown',onKey);hide()}});
+  (document.body||document.documentElement).appendChild(d);
+  setTimeout(hide,3000);
 })();
 </script>
 </body>
