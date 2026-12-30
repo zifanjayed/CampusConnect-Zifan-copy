@@ -5698,5 +5698,40 @@ body.cc-light .auth-card .cc-role-toggle-hint{color:#a9b8d8}
  .auth-card .cc-role-toggle-btn .cc-role-toggle-icon{font-size:1.05rem}
 }
 </style>
+
+<style id="cc-ny2027-style">
+.cc-ny2027{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#07122b,#0b1e4b 60%,#1e1b4b);border:1px solid rgba(96,140,255,.35);box-shadow:0 14px 34px rgba(0,0,0,.35);color:#fff;text-align:left}
+.cc-ny2027 img{width:54px;height:72px;object-fit:cover;border-radius:12px;flex:0 0 auto;border:1px solid rgba(147,197,253,.45)}
+.cc-ny2027-copy{flex:1;min-width:0}
+.cc-ny2027-copy strong{display:block;font-size:16px;line-height:1.2;color:#fff}
+.cc-ny2027-copy span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:#b9cdf5}
+.cc-ny2027-close{flex:0 0 auto;width:32px;height:32px;border-radius:999px;border:1px solid rgba(147,197,253,.4);background:rgba(15,30,70,.6);color:#dbeafe;font-size:16px;line-height:1;cursor:pointer}
+.cc-main>.cc-ny2027{margin:14px 16px 4px}
+@media(max-width:520px){.cc-ny2027{gap:11px;padding:10px 12px}.cc-ny2027 img{width:46px;height:62px}.cc-ny2027-copy strong{font-size:14.5px}}
+</style>
+<script id="cc-ny2027-script">
+(function(){
+  var KEY='cc-ny2027-dismissed';
+  function dismissed(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  function make(){
+    var d=document.createElement('div');d.className='cc-ny2027';d.setAttribute('role','region');d.setAttribute('aria-label','New Year 2027 announcement');
+    d.innerHTML='<img src="/assets/new-year-2027.svg" alt="CampusConnect New Year 2027"><div class="cc-ny2027-copy"><strong>🎆 2027, we\u2019re coming. CampusConnect DIU</strong><span>Registration 1\u20139 January \u00b7 Classes start 10 January. New year, new logo, same mission 🎓</span></div><button type="button" class="cc-ny2027-close" aria-label="Dismiss New Year banner">\u00d7</button>';
+    d.querySelector('.cc-ny2027-close').addEventListener('click',function(){try{localStorage.setItem(KEY,'1')}catch(e){}document.querySelectorAll('.cc-ny2027').forEach(function(x){x.remove()})});
+    return d;
+  }
+  function place(){
+    if(dismissed())return;
+    var card=document.querySelector('.auth-card.cc-carbon');
+    if(card&&!card.querySelector('.cc-ny2027'))card.insertBefore(make(),card.firstChild);
+    var main=document.querySelector('.cc-main');
+    if(main&&!main.querySelector(':scope > .cc-ny2027')){
+      var bar=main.querySelector(':scope > .cc-topbar');
+      if(bar)bar.insertAdjacentElement('afterend',make());
+    }
+  }
+  new MutationObserver(place).observe(document.documentElement,{childList:true,subtree:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);else place();
+})();
+</script>
 </body>
 </html>

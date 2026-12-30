@@ -33,6 +33,7 @@ public class StaticHandler implements HttpHandler {
         FILES.put("/campusconnect-app-512.png", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", NO_CACHE});
         FILES.put("/assets/campusconnect-logo.webp", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
         FILES.put("/assets/campusconnect-logo.svg", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
+        FILES.put("/assets/new-year-2027.svg", new String[] {"assets/new-year-2027.svg", "image/svg+xml", ONE_DAY});
     }
 
     private final Path dir;
