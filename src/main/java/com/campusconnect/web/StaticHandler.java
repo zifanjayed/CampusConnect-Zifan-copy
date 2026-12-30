@@ -27,11 +27,12 @@ public class StaticHandler implements HttpHandler {
         FILES.put("/sw.js", new String[] {"sw.js", "text/javascript; charset=utf-8", NO_CACHE});
         FILES.put("/robots.txt", new String[] {"robots.txt", "text/plain; charset=utf-8", ONE_DAY});
         FILES.put("/sitemap.xml", new String[] {"sitemap.xml", "application/xml; charset=utf-8", ONE_DAY});
-        FILES.put("/icon-192.png", new String[] {"icon-192.png", "image/png", ONE_DAY});
-        FILES.put("/icon-512.png", new String[] {"icon-512.png", "image/png", ONE_DAY});
-        FILES.put("/campusconnect-favicon.png", new String[] {"icon-192.png", "image/png", NO_CACHE});
-        FILES.put("/campusconnect-app-512.png", new String[] {"icon-512.png", "image/png", NO_CACHE});
-        FILES.put("/assets/campusconnect-logo.webp", new String[] {"assets/campusconnect-logo.webp", "image/webp", ONE_DAY});
+        FILES.put("/icon-192.png", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
+        FILES.put("/icon-512.png", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
+        FILES.put("/campusconnect-favicon.png", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", NO_CACHE});
+        FILES.put("/campusconnect-app-512.png", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", NO_CACHE});
+        FILES.put("/assets/campusconnect-logo.webp", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
+        FILES.put("/assets/campusconnect-logo.svg", new String[] {"assets/campusconnect-logo.svg", "image/svg+xml", ONE_DAY});
     }
 
     private final Path dir;
