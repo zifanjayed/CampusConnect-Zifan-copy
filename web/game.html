@@ -34,11 +34,26 @@ canvas{display:block}
 #board{top:150px;right:8px;font-size:11px;min-width:118px;display:none}#board b{color:#fbbf24}
 #race{top:150px;left:8px;font-size:12px;font-weight:900;display:none}
 @media(min-width:760px){#app{box-shadow:0 0 80px rgba(37,99,235,.45)}}
+/* Dream Campus style menu */
+#join{background:linear-gradient(180deg,rgba(135,183,232,.25),rgba(5,40,25,.55)),radial-gradient(circle at 50% 0%,rgba(255,255,255,.35),transparent 55%);align-items:flex-start;overflow-y:auto}
+.panel{background:rgba(247,250,242,.96);color:#123524;border:1px solid rgba(255,255,255,.8);text-align:left;margin-top:4vh}
+.panel h1{color:#14532d;letter-spacing:-.5px;font-size:34px}.panel h1 span{background:none;-webkit-text-fill-color:#14532d;color:#14532d}
+.panel p{color:#33523f}.bn{font-weight:800;color:#166534;font-size:14px}
+.stripe{height:7px;border-radius:99px;background:linear-gradient(90deg,#16a34a 0 55%,#2563eb 55% 100%);margin:10px 0}
+#name{background:#fff;color:#123524;border-color:#86b89a}
+.menubtn{width:100%;padding:13px;border:0;border-radius:14px;margin-top:8px;font-size:15px;font-weight:900;cursor:pointer;background:#e2e8f0;color:#334155}
+.menubtn.primary{background:linear-gradient(90deg,#2563eb,#1d4ed8);color:#fff}
+.startmodes,.qualities{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.startmodes button,.qualities button{padding:11px 6px;border-radius:13px;border:2px solid #bbd6c2;background:#fff;color:#14532d;font-weight:900;cursor:pointer;font-size:13px}
+.startmodes button.on,.qualities button.on{border-color:#2563eb;background:#dbeafe;color:#1e3a8a}
+.qualities button small{display:block;font-weight:700;color:#64748b;font-size:10px;margin-top:2px}
+.subpanel{display:none;background:#eef6ee;border:1px solid #c6ddca;border-radius:14px;padding:12px;margin-top:10px;font-size:13px;line-height:1.55;color:#24402f}
+#exitbtn{position:absolute;z-index:6;top:118px;left:8px}
 </style></head><body><div id="app">
 <div class="hud" id="top"><div class="card" id="title">🎓 CampusConnect DIU<small>3D MULTIPLAYER CAMPUS</small></div>
 <div class="card" id="stats">🪙 <span id="coins">0</span> &nbsp; ⚽ <span id="goals">0</span><br><span id="online">● connecting…</span></div></div>
 <div class="hud" id="bar">
-<button class="btn mode on" data-m="walk">🚶 Walk</button><button class="btn mode" data-m="cycle">🚲 Cycle</button><button class="btn mode" data-m="car">🚗 Car</button>
+<button class="btn mode on" data-m="walk">🚶 Walk</button><button class="btn mode" data-m="cycle">🚲 Cycle</button><button class="btn mode" data-m="car">🚗 Drive</button><button class="btn mode" data-m="row">🚣 Row</button><button class="btn" id="menubtn">☰ Menu</button>
 <button class="btn" id="music">🎵 Music</button><button class="btn" id="daynight">🌙 Night</button><button class="btn" id="weather">🌧️ Rain</button>
 <button class="btn" id="racebtn">🏁 Race</button><button class="btn" id="boardbtn">🏆 Top</button></div>
 <div class="hud card" id="board"></div><div class="hud card" id="race"></div><div class="hud" id="toast"></div>
@@ -47,13 +62,26 @@ canvas{display:block}
 <div class="hud" id="actions">
 <button class="abtn" id="jump">⬆️<small>JUMP</small></button><button class="abtn" id="kick">⚽<small>KICK</small></button>
 <button class="abtn" id="dance">🕺<small>DANCE</small></button><button class="abtn" id="wave">👋<small>WAVE</small></button></div>
-<div id="join"><div class="panel"><div style="font-size:46px">🎓</div><h1>DIU Campus<br><span>3D World</span></h1>
-<p>One shared server for everyone. Walk, cycle or drive around DIU — main gate, academic buildings, field &amp; lake. Chat, collect coins, score goals, race friends!</p>
+<div id="join"><div class="panel"><div class="bn">ড্যাফোডিল ইন্টারন্যাশনাল ইউনিভার্সিটি</div><h1>DREAM<span>CAMPUS</span>DIU</h1><div class="stripe"></div>
+<p>Walk, cycle, drive and row through a 3D campus, from the Main Gate to the lake. One shared server — chat, collect coins, score goals, race friends!</p>
 <input id="name" maxlength="14" placeholder="Your name">
 <div class="swatches" id="swatches"></div>
-<button id="play">▶ &nbsp;Enter Campus</button>
-<p id="loadmsg" style="font-size:12px;color:#fbbf24;font-weight:800;min-height:16px">Loading game engine…</p><p style="font-size:11px">Joystick / WASD to move · drag to look around</p></div></div>
-</div>
+<div style="font-weight:900;font-size:13px">Start</div>
+<div class="startmodes"><button class="startmode on" data-m="walk">🚶 On foot</button><button class="startmode" data-m="cycle">🚲 By bicycle</button><button class="startmode" data-m="car">🚗 Drive</button><button class="startmode" data-m="row">🚣 Row on lake</button></div>
+<button id="play" class="menubtn primary">▶ &nbsp;Start Experience</button>
+<button id="howbtn" class="menubtn">How to Play</button>
+<button id="settingsbtn" class="menubtn">Settings</button>
+<button id="exitmenu" class="menubtn">Exit</button>
+<div class="subpanel" id="howpanel"><b>How to Play</b><br>🕹️ Joystick or <b>W A S D</b> to move<br>👆 Drag to look around<br>🚶 Walk · 🚲 Cycle · 🚗 Drive · 🚣 Row on the lake<br>🪙 Collect coins — your place &amp; coins are saved<br>⚽ Kick the ball at DIU Field · 🏁 Race the rings<br>💬 Chat with everyone on the shared server</div>
+<div class="subpanel" id="settingspanel"><b>Picture quality</b>
+<div class="qualities">
+<button class="quality" data-q="low">Low<small>Fastest · most phones</small></button>
+<button class="quality on" data-q="medium">Medium<small>Balanced · most laptops</small></button>
+<button class="quality" data-q="high">High<small>Sharper · more detail</small></button>
+<button class="quality" data-q="ultra">Ultra<small>Maximum · strong device</small></button></div>
+<p id="qualitydesc" style="font-size:12px">Medium: balanced shadows, clear view distance, sharpness 100%.</p></div>
+<p id="loadmsg" style="font-size:12px;color:#b45309;font-weight:800;min-height:16px">Opening the gate…</p>
+<p style="font-size:11px">CampusConnect DIU · unofficial student concept</p></div></div>
 <script>
 if(!CanvasRenderingContext2D.prototype.roundRect){CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this}}
 window.__ccEnterQueued=false;
@@ -295,7 +323,51 @@ function makeAvatar(color,name,npc){
  const cyc=new THREE.Group();[-.85,.85].forEach(z=>{const w=new THREE.Mesh(new THREE.TorusGeometry(.55,.09,8,20),M(0x111827));w.position.set(0,.55,z);cyc.add(w)});box(0,.95,0,.12,.12,1.7,0xef4444,cyc);cyc.visible=false;g.add(cyc);
  const car=new THREE.Group();box(0,.75,0,2.1,1,4.4,color,car);box(0,1.5,-.2,1.8,.8,2.2,0xbfdbfe,car);
  [[-.95,1.45],[.95,1.45],[-.95,-1.45],[.95,-1.45]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.3,14),M(0x111827));w.rotation.z=Math.PI/2;w.position.set(p[0],.45,p[1]);car.add(w)});car.visible=false;g.add(car);
- g.userData={aL,aR,lL,lR,cyc,car,body:human,human};scene.add(g);return g}
+ const boat=new THREE.Group();box(0,.32,0,1.7,.55,4.6,0x8a4b2a,boat);box(0,.62,0,1.95,.18,4.9,0xb56545,boat);box(0,.55,2.45,1.2,.5,.7,0x8a4b2a,boat);box(0,.55,-2.45,1.2,.5,.7,0x8a4b2a,boat);box(0,.75,-.6,1.4,.14,.5,0xd9b380,boat);
+ [-1,1].forEach(sd=>{const oar=box(1.05*sd,.8,-.5,1.7,.09,.14,0xd9b380,boat);oar.rotation.z=sd*.35;box(1.85*sd,.5,-.5,.55,.06,.42,0xb56545,boat)});
+ boat.visible=false;g.add(boat);
+ g.userData={aL,aR,lL,lR,cyc,car,boat,body:human,human};scene.add(g);return g}
+// ---- more DIU landmarks: mosque, auditorium, halls, food court, pool, fountain, waterfall, Bonomaya, bus bay ----
+building(-84,-52,20,16,17,'#eef2e4','#166534','YKSG Hall');
+building(84,-54,20,16,17,'#f7e8ee','#9d174d','RASG Hall');
+building(-84,24,22,15,13,'#fff3d6','#b45309','Food Court');
+building(86,26,20,15,15,'#e8e4f7','#5b21b6','Auditorium');
+// central mosque: white block, green dome, minarets
+(function(){box(-84,4,-84,22,8,18,0xf5f1e6);box(-84,8.4,-84,23,.8,19,0x166534);
+ const dome=new THREE.Mesh(new THREE.SphereGeometry(6.4,22,14,0,Math.PI*2,0,Math.PI/2),M(0x16a34a,.45));dome.position.set(-84,8.8,-84);dome.castShadow=true;scene.add(dome);
+ const fin=new THREE.Mesh(new THREE.ConeGeometry(.5,2.6,10),M(0xf5b921,.4));fin.position.set(-84,16.4,-84);scene.add(fin);
+ [-94,-74].forEach(x=>{const mn=new THREE.Mesh(new THREE.CylinderGeometry(1,1.3,21,12),M(0xf5f1e6,.8));mn.position.set(x,10.5,-84);mn.castShadow=true;scene.add(mn);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(1.7,4,12),M(0x166534,.6));cap.position.set(x,23,-84);scene.add(cap);box(x,15,-84,2.8,.5,2.8,0x166534)});
+ label('🕌 Central Mosque',-84,20,-84)})();
+// swimming pool + fountain + waterfall
+slab(84,58,26,18,0xd9e6ee,.1);slab(84,58,22,14,0x22a7d8,.18);
+for(let i=-2;i<=2;i++)box(84+i*4.2,.24,58,.35,.05,13.6,0xffffff);label('🏊 Swimming Pool',84,6,58);
+(function(){const basin=new THREE.Mesh(new THREE.CylinderGeometry(6,6.6,1.1,26),M(0xcac3b2,.8));basin.position.set(0,.55,28);basin.castShadow=basin.receiveShadow=true;scene.add(basin);
+ const water=new THREE.Mesh(new THREE.CircleGeometry(5.5,26),new THREE.MeshStandardMaterial({color:0x2fb3e8,roughness:.1,metalness:.3}));water.rotation.x=-Math.PI/2;water.position.set(0,1.12,28);scene.add(water);
+ const col=new THREE.Mesh(new THREE.CylinderGeometry(.5,.8,3.4,12),M(0xe8e2d4,.7));col.position.set(0,2.4,28);scene.add(col);
+ const spray=new THREE.Mesh(new THREE.ConeGeometry(2.6,3,18,1,true),new THREE.MeshStandardMaterial({color:0xbfe9ff,transparent:true,opacity:.5,side:THREE.DoubleSide}));spray.position.set(0,5.2,28);scene.add(spray);
+ label('⛲ Fountain',0,9,28)})();
+(function(){for(let i=0;i<7;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(2.6-i*.22),M(0x7d858d,1));r.position.set(96-i*1.1,1.4+i*1.15,86-i*.6);r.castShadow=true;scene.add(r)}
+ const fall=box(91.5,4.6,83.4,3.2,8.6,.35,0x7fd4f7);fall.material.transparent=true;fall.material.opacity=.75;
+ const pond=new THREE.Mesh(new THREE.CircleGeometry(6.5,24),new THREE.MeshStandardMaterial({color:0x1a86c9,roughness:.12,metalness:.3}));pond.rotation.x=-Math.PI/2;pond.position.set(88,.14,79);scene.add(pond);
+ label('💧 Waterfall',90,12,82)})();
+// Bonomaya green zone: dense jungle corner
+for(let i=0;i<42;i++)tree(-104+Math.random()*34,64+Math.random()*40,.95+Math.random()*.8);
+label('🌳 Bonomaya',-88,11,84);
+// bus bay with DIU buses + parked cars
+slab(26,86,42,13,0x9aa0a8,.05);
+function bus(x,z,c){const b=new THREE.Group();box(0,2,0,3.2,3,10.5,c,b);box(0,2.7,0,3.3,1.1,9.6,0xbfdbfe,b);box(0,3.65,0,3.3,.35,10.6,0xffffff,b);
+ [[-1.5,3.4],[1.5,3.4],[-1.5,-3.4],[1.5,-3.4]].forEach(p=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.62,.62,.35,14),M(0x111827));w.rotation.z=Math.PI/2;w.position.set(p[0],.62,p[1]);b.add(w)});
+ b.position.set(x,0,z);scene.add(b)}
+bus(16,86,0x16a34a);bus(25,86,0xf5b921);bus(34,86,0x2563eb);label('🚌 Bus Bay',25,8,86);
+[[-24,86,0xef4444],[-30,86,0xffffff],[-36,86,0x334155]].forEach(p=>{const car=new THREE.Group();box(0,.75,0,2.1,1,4.4,p[2],car);box(0,1.5,-.2,1.8,.8,2.2,0xbfdbfe,car);car.position.set(p[0],0,p[1]);scene.add(car)});
+// cricket pitch on field edge + basketball court
+slab(-48,48,3.4,20,0xd9c49a,.18);
+slab(84,-16,20,13,0xb56545,.08);box(84,.16,-16,.4,.05,12.6,0xffffff);
+const bballRing=new THREE.Mesh(new THREE.RingGeometry(1.7,2,26),M(0xffffff));bballRing.rotation.x=-Math.PI/2;bballRing.position.set(84,.17,-16);scene.add(bballRing);
+[76,92].forEach(x=>{const pole=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,4.6,8),M(0x334155,.6));pole.position.set(x,2.3,-16);scene.add(pole);box(x+(x<84?.7:-.7),4.4,-16,.14,1.3,1.9,0xffffff);
+ const hoop=new THREE.Mesh(new THREE.TorusGeometry(.42,.05,8,18),M(0xf97316,.5));hoop.rotation.x=Math.PI/2;hoop.position.set(x+(x<84?1.5:-1.5),4,-16);scene.add(hoop)});
+label('🏀 Basketball',84,7.5,-16);
 // NPC students walking around campus
 const npcs=[];
 (function(){const names=['Arif','Nusrat','Tanvir','Sharmin','Rifat','Mim','Sakib','Priya','Hasan','Farhana','Imran','Tania','Rakib','Sadia','Nabil','Rumana','Fahim','Ayesha'];
@@ -373,8 +445,11 @@ function renderBoard(){const rows=[{name:myName+' (you)',coins:myCoins,goals:myG
 addEventListener('beforeunload',()=>pub({t:'bye'}));
 setInterval(()=>{if(joined)pub({t:'state',x:+me.position.x.toFixed(1),z:+me.position.z.toFixed(1),ry:+me.rotation.y.toFixed(2),mode,coins:myCoins,goals:myGoals});
  const now=Date.now();for(const[id,p]of peers)if(now-p.last>9000){scene.remove(p.g);peers.delete(id)}updateOnline()},220);
-function setModeMesh(g,m){g.userData.cyc.visible=m==='cycle';g.userData.car.visible=m==='car';g.userData.body.visible=m!=='car'}
-document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x===b));if(me)setModeMesh(me,mode);toast(mode==='walk'?'🚶 Walking':mode==='cycle'?'🚲 Cycling — faster!':'🚗 Driving — fastest!')});
+function setModeMesh(g,m){g.userData.cyc.visible=m==='cycle';g.userData.car.visible=m==='car';if(g.userData.boat)g.userData.boat.visible=m==='row';g.userData.body.visible=m!=='car';g.userData.human.position.y=m==='row'?.55:0}
+function setMode(m){mode=m;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));document.querySelectorAll('.startmode').forEach(x=>x.classList.toggle('on',x.dataset.m===m));
+ if(me){setModeMesh(me,mode);if(m==='row'&&Math.hypot(me.position.x-58,me.position.z-58)>24){me.position.set(44,0,58);toast('🚣 Row on DIU Lake')}else toast(m==='walk'?'🚶 On foot':m==='cycle'?'🚲 Cycling — faster!':m==='car'?'🚗 Driving — fastest!':'🚣 Rowing')}}
+document.querySelectorAll('.mode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+document.querySelectorAll('.startmode').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
 $('jump').onclick=()=>{if(me&&me.position.y<=groundY+.01)velY=7.5};
 function doEmote(e){emote=e;emoteT=performance.now();pub({t:'emote',e})}
 $('dance').onclick=()=>doEmote('dance');$('wave').onclick=()=>doEmote('wave');
@@ -393,12 +468,34 @@ $('music').onclick=e=>{musicOn=!musicOn;e.target.classList.toggle('on',musicOn);
 // race
 let racing=false,gateI=0,raceStart=0;
 $('racebtn').onclick=()=>{racing=true;gateI=0;raceStart=performance.now();gates.forEach((g,i)=>g.visible=i===0);$('race').style.display='block';toast('🏁 Race! Follow the orange rings')};
-$('play').onclick=()=>{if(joined)return;myName=($('name').value.trim()||'Student').slice(0,14);try{localStorage.setItem('cc-game-name',myName)}catch(e){}
+const QUALITY={low:{pr:1,shadow:512,fog:120,desc:'Low: fastest, soft shadows, shorter view distance.'},
+medium:{pr:Math.min(devicePixelRatio||1,1.5),shadow:1024,fog:190,desc:'Medium: balanced shadows, clear view distance, sharpness 100%.'},
+high:{pr:Math.min(devicePixelRatio||1,2),shadow:2048,fog:260,desc:'High: sharper picture, detailed shadows, longer view.'},
+ultra:{pr:Math.min(devicePixelRatio||1,2.5),shadow:2048,fog:340,desc:'Ultra: maximum sharpness and view distance for strong devices.'}};
+function applyQuality(q){const c=QUALITY[q]||QUALITY.medium;ren.setPixelRatio(c.pr);resize();
+ sun.shadow.mapSize.set(c.shadow,c.shadow);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
+ scene.fog.far=c.fog;cam.far=c.fog+220;cam.updateProjectionMatrix();
+ document.querySelectorAll('.quality').forEach(x=>x.classList.toggle('on',x.dataset.q===q));
+ const d=$('qualitydesc');if(d)d.textContent=c.desc;try{localStorage.setItem('cc-game-quality',q)}catch(e){}}
+document.querySelectorAll('.quality').forEach(b=>b.onclick=()=>{applyQuality(b.dataset.q);toast('🎛️ Quality: '+b.dataset.q)});
+try{applyQuality(localStorage.getItem('cc-game-quality')||'medium')}catch(e){applyQuality('medium')}
+$('howbtn').onclick=()=>{const p=$('howpanel');p.style.display=p.style.display==='block'?'none':'block';$('settingspanel').style.display='none'};
+$('settingsbtn').onclick=()=>{const p=$('settingspanel');p.style.display=p.style.display==='block'?'none':'block';$('howpanel').style.display='none'};
+$('exitmenu').onclick=()=>{if(joined){$('join').style.display='none';toast('🎓 Back to campus')}else toast('👋 See you on campus!')};
+$('menubtn').onclick=()=>{$('join').style.display='flex'};
+function savePlace(){if(!me)return;try{localStorage.setItem('cc-game-save',JSON.stringify({x:me.position.x,z:me.position.z,coins:myCoins,goals:myGoals,mode}))}catch(e){}}
+setInterval(savePlace,4000);addEventListener('beforeunload',savePlace);
+$('play').onclick=()=>{if(joined){$('join').style.display='none';setMode(mode);return}myName=($('name').value.trim()||'Student').slice(0,14);try{localStorage.setItem('cc-game-name',myName)}catch(e){}
  $('join').style.display='none';joined=true;
- try{me=makeAvatar(myColor,myName);me.position.set(0,0,74);me.rotation.y=Math.PI}catch(e){toast('⚠️ Avatar error: '+e.message)}
+ try{me=makeAvatar(myColor,myName);me.position.set(0,0,74);me.rotation.y=Math.PI;
+  try{const sv=JSON.parse(localStorage.getItem('cc-game-save')||'null');
+   if(sv&&isFinite(sv.x)){me.position.set(Math.max(-112,Math.min(112,sv.x)),0,Math.max(-112,Math.min(112,sv.z)));
+    myCoins=sv.coins|0;myGoals=sv.goals|0;$('coins').textContent=myCoins;$('goals').textContent=myGoals;
+    if(sv.mode&&mode==='walk')mode=sv.mode;addMsg('System','Welcome back — your place & coins were saved 💾','#4ade80')}}catch(e){}
+  setMode(mode)}catch(e){toast('⚠️ Avatar error: '+e.message)}
  resize();try{connect()}catch(e){$('online').textContent='● solo mode'}renderBoard();
  addMsg('System','Welcome '+myName+'! Collect coins 🪙','#4ade80');toast('🎓 Welcome to DIU Campus!')};
-window.__ccGameReady=true;var _lm=$('loadmsg');if(_lm)_lm.textContent='✅ Ready — tap Enter Campus';
+window.__ccGameReady=true;var _lm=$('loadmsg');if(_lm)_lm.textContent='✅ Ready — tap Start Experience';
 if(window.__ccEnterQueued)$('play').click();
 resize();
 const clock=new THREE.Clock();let walkPhase=0;
@@ -413,13 +510,13 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
  if(me){let ix=joy.x,iz=joy.y;
   if(keys.w||keys.arrowup)iz-=1;if(keys.s||keys.arrowdown)iz+=1;if(keys.a||keys.arrowleft)ix-=1;if(keys.d||keys.arrowright)ix+=1;
   const len=Math.hypot(ix,iz);if(len>1){ix/=len;iz/=len}
-  const speed=mode==='car'?26:mode==='cycle'?15:8.5;
+  const speed=mode==='car'?26:mode==='cycle'?15:mode==='row'?10:8.5;
   if(len>.08){const ang=yaw+Math.atan2(ix,-iz)+Math.PI;me.rotation.y=ang;
    me.position.x+=Math.sin(ang)*speed*dt*Math.min(1,len);me.position.z+=Math.cos(ang)*speed*dt*Math.min(1,len);
    me.position.x=Math.max(-112,Math.min(112,me.position.x));me.position.z=Math.max(-112,Math.min(112,me.position.z));
    walkPhase+=dt*(mode==='walk'?11:7)}
-  const sw=len>.08&&mode==='walk'?Math.sin(walkPhase)*.75:0,u=me.userData;
-  u.aL.rotation.x=sw;u.aR.rotation.x=-sw;u.lL.rotation.x=-sw;u.lR.rotation.x=sw;if(mode==='walk'){u.human.position.y=len>.08?Math.abs(Math.sin(walkPhase))*.1:0;u.human.rotation.z=len>.08?Math.sin(walkPhase)*.04:0}
+  const sw=len>.08&&mode==='walk'?Math.sin(walkPhase)*.75:len>.08&&mode==='row'?Math.sin(walkPhase*1.4)*.9:0,u=me.userData;
+  u.aL.rotation.x=sw;u.aR.rotation.x=mode==='row'?sw:-sw;u.lL.rotation.x=mode==='row'?-1.15:-sw;u.lR.rotation.x=mode==='row'?-1.15:sw;if(mode==='walk'){u.human.position.y=len>.08?Math.abs(Math.sin(walkPhase))*.1:0;u.human.rotation.z=len>.08?Math.sin(walkPhase)*.04:0}
   if(emote&&performance.now()-emoteT<2600){const k=(performance.now()-emoteT)/1000;
    if(emote==='dance'){me.position.y=groundY+Math.abs(Math.sin(k*9))*.55;me.rotation.y+=dt*7;u.aL.rotation.x=u.aR.rotation.x=Math.sin(k*9)*2.4}
    if(emote==='wave'){u.aR.rotation.x=-2.7+Math.sin(k*10)*.55}}
@@ -431,7 +528,7 @@ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDel
    if(me.position.distanceTo(new THREE.Vector3(g.position.x,0,g.position.z))<4.2){g.visible=false;gateI++;myCoins+=2;$('coins').textContent=myCoins;
     if(gateI>=gates.length){racing=false;$('race').style.display='none';const s=((performance.now()-raceStart)/1000).toFixed(1);toast('🏆 Race finished in '+s+'s! +coins');pub({t:'chat',text:'🏁 finished the race in '+s+'s!'});renderBoard()}
     else gates[gateI].visible=true}}
-  const dist=mode==='car'?17:12.5;
+  const dist=mode==='car'?17:mode==='row'?14:12.5;
   cam.position.set(me.position.x-Math.sin(yaw)*dist*Math.cos(pitch),me.position.y+3.4+Math.sin(pitch)*dist,me.position.z-Math.cos(yaw)*dist*Math.cos(pitch));
   cam.lookAt(me.position.x,me.position.y+2.7,me.position.z)}
  else{cam.position.set(Math.sin(t*.12)*46,24,74);cam.lookAt(0,4,0)}
