@@ -21,6 +21,7 @@ public class StaticHandler implements HttpHandler {
 
     static {
         FILES.put("/", new String[] {"index.html", "text/html; charset=utf-8", NO_CACHE});
+        FILES.put("/game.html", new String[] {"game.html", "text/html; charset=utf-8", NO_CACHE});
         FILES.put("/onboarding.html", new String[] {"onboarding.html", "text/html; charset=utf-8", NO_CACHE});
         FILES.put("/index.html", new String[] {"index.html", "text/html; charset=utf-8", NO_CACHE});
         FILES.put("/manifest.webmanifest", new String[] {"manifest.webmanifest", "application/manifest+json", NO_CACHE});
