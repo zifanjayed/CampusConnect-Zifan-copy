@@ -3615,11 +3615,11 @@ function homeHtml() {
         ALL_TYPES.forEach(function(t){counts[t]=allPosts.filter(function(p){return p.type===t;}).length;});
         var h='<section class="tab-panel discover-page" aria-label="Discover campus opportunities">';
         h+='<div class="discover-tools"><label class="discover-search"><span class="discover-search-icon" aria-hidden="true">⌕</span><input class="input" data-bind="search" aria-label="Search campus opportunities" placeholder="Search opportunities…" value="'+esc(state.search)+'"></label>';
-        h+='<div class="discover-filters" role="group" aria-label="Filter opportunities by category"><button class="pill-toggle" data-action="filter-type" data-type="all" aria-pressed="'+(state.typeFilter==="all")+'">All <span>'+counts.all+'</span></button>'+(pc.guest?'':'<button class="pill-toggle" data-action="filter-type" data-type="my" aria-pressed="'+(state.typeFilter==="my")+'">My Posts <span>'+counts.my+'</span></button>');
+        h+='<div class="discover-filters" role="group" aria-label="Filter opportunities by category"><button class="pill-toggle" data-action="filter-type" data-type="all" aria-pressed="'+(state.typeFilter==="all")+'">All <span>'+counts.all+'</span></button>'+'<button class="pill-toggle" data-action="filter-type" data-type="my" aria-pressed="'+(state.typeFilter==="my")+'">My Posts <span>'+counts.my+'</span></button>';
         ALL_TYPES.forEach(function(t){h+='<button class="pill-toggle" data-action="filter-type" data-type="'+t+'" aria-pressed="'+(state.typeFilter===t)+'">'+esc(TYPE_LABEL[t])+' <span>'+counts[t]+'</span></button>';});
         h+='</div><div class="discover-filter-checks" style="display:flex;gap:1rem;justify-content:flex-end;flex-wrap:wrap"><label style="display:inline-flex;align-items:center;gap:.45rem;color:#a9b8d8!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="joined" '+(state.discoverJoinedOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#3b82f6;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#a9b8d8!important;font-size:.875rem!important">Joined</span></label><label style="display:inline-flex;align-items:center;gap:.45rem;color:#a9b8d8!important;font-size:.875rem!important;font-weight:700!important;line-height:1.35;cursor:pointer;white-space:nowrap"><input type="checkbox" data-discover-filter="faculty" '+(state.discoverFacultyOnly?'checked':'')+' style="width:1rem;height:1rem;accent-color:#3b82f6;flex:0 0 auto"> <span style="display:inline!important;visibility:visible!important;opacity:1!important;color:#a9b8d8!important;font-size:.875rem!important">Faculty posts</span></label></div><div class="discover-result-count">'+posts.length+' results</div></div>';
-        if(!pc.me && !pc.guest)h+='<div class="card-empty discover-empty"><strong>Log in to explore</strong><p>Sign in to view and join campus opportunities.</p></div>';
-        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':((allPosts.length||q||state.typeFilter!=="all")?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':((allPosts.length||q||state.typeFilter!=="all")?'Try another search or category.':'Be the first to share an opportunity with your campus community.'))+'</p><div class="cc-empty-actions"><button type="button" class="btn-ghost cc-clear-filters">Clear search &amp; filters</button>'+(pc.guest?'<button type="button" class="btn-primary" data-action="guest-exit">Sign in to post</button>':'<button type="button" class="btn-primary" data-action="open-post-form">Create a post</button>')+'</div></div>';
+        if(!pc.me)h+='<div class="card-empty discover-empty"><strong>Log in to explore</strong><p>Sign in to view and join campus opportunities.</p></div>';
+        else if(!posts.length)h+='<div class="card-empty discover-empty"><strong>'+(state.typeFilter==="my"?'No posts from you yet':((allPosts.length||q||state.typeFilter!=="all")?'No matching opportunities':'No opportunities yet'))+'</strong><p>'+(state.typeFilter==="my"?'Your posts will appear here.':((allPosts.length||q||state.typeFilter!=="all")?'Try another search or category.':'Be the first to share an opportunity with your campus community.'))+'</p><div class="cc-empty-actions"><button type="button" class="btn-ghost cc-clear-filters">Clear search &amp; filters</button>'+'<button type="button" class="btn-primary" data-action="open-post-form">Create a post</button>'+'</div></div>';
         else h+='<div class="grid-cards discover-grid">'+posts.map(groupPostCardHtml).join('')+'</div>';
         return h+'</section>';
       }
@@ -4435,17 +4435,6 @@ function homeHtml() {
       });
 
       document.addEventListener("click", function (e) {
-        var guestLoginButton = e.target.closest('[data-action="guest-login"]');
-        if (guestLoginButton && !pc.guest) { e.preventDefault(); e.stopImmediatePropagation(); enterGuestMode(); return; }
-        if (pc.guest) {
-          var blocked = e.target.closest("[data-pc], [data-chat-thread], [data-messenger-send], [data-open-dm], [data-account-message]");
-          var guestAction = e.target.closest("[data-action]");
-          var allowed = guestAction && ["guest-login","guest-exit","filter-type","goto","dismiss-error","toggle-sidebar","close-mobile-sidebar","toggle-sidebar-desktop"].indexOf(guestAction.getAttribute("data-action")) >= 0;
-          if (guestAction && guestAction.getAttribute("data-action")==="filter-type" && guestAction.getAttribute("data-type")==="my") { e.preventDefault(); e.stopImmediatePropagation(); alert("Please sign in to view your posts."); return; }
-          if (blocked || (guestAction && !allowed)) { e.preventDefault(); e.stopImmediatePropagation(); alert("Please sign in or create an account to use this feature."); return; }
-          if (guestAction && guestAction.getAttribute("data-action")==="guest-login") { pc.guest=false; render(); return; }
-          if (guestAction && guestAction.getAttribute("data-action")==="guest-exit") { pc.guest=false; try{sessionStorage.removeItem("cc-guest");}catch(err){} pc.loaded=true; pc.sig=""; pc.mode="login"; pc.roleChoice=null; pc.error=""; state.tab="discover"; render(); window.scrollTo(0,0); return; }
-        }
         var el = e.target.closest("[data-action]");
         if (!el) return;
         var action = el.getAttribute("data-action");
@@ -4649,7 +4638,7 @@ function homeHtml() {
       /* ================= Render ================= */
 
       /* ================= Project chat (real accounts, members only) ================= */
-      var pc = { loaded: false, me: null, guest: false, profile: null, projects: [], savedPostIds: [], connections: [], sentRequests: [], receivedRequests: [], open: null, messenger: {publicMessages:[],directThreads:[]}, mode: "login", roleChoice: null, error: "", sig: "" };
+      var pc = { loaded: false, me: null, profile: null, projects: [], savedPostIds: [], connections: [], sentRequests: [], receivedRequests: [], open: null, messenger: {publicMessages:[],directThreads:[]}, mode: "login", roleChoice: null, error: "", sig: "" };
       function pcTime(t) { return new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); }
       function pcFind(id) { return pc.projects.filter(function (p) { return p.id === id; })[0]; }
       function pcRoom(p, inlineMode) {
@@ -4725,13 +4714,7 @@ function homeHtml() {
         render();
         if (window.ccMaybeStartFirstVisitTour) window.ccMaybeStartFirstVisitTour();
       }
-      function pcLoad() { apiCall("GET", "/api/projects").then(function (s) { pcApply(s); if (pc.me) { try{sessionStorage.removeItem("cc-guest");}catch(err){} pcMessengerLoad(); } else { var wasGuest=false; try{wasGuest=sessionStorage.getItem("cc-guest")==="1";}catch(err){} if (wasGuest) enterGuestMode(); } }).catch(function () { pc.loaded = true; pc.error = "Could not connect to the sign-in service."; render(); }); }
-      function enterGuestMode() {
-        apiCall("GET", "/api/projects").then(function (s) {
-          pc.guest = true; try{sessionStorage.setItem("cc-guest","1");}catch(err){} pc.me = null; pc.profile = null; pc.messenger = {publicMessages:[],directThreads:[]};
-          state.tab = "discover"; state.typeFilter = "all"; pcApply(s, true);
-        }).catch(function(){ alert("Guest preview is temporarily unavailable. Please try again."); });
-      }
+      function pcLoad() { try{sessionStorage.removeItem("cc-guest");}catch(err){} apiCall("GET", "/api/projects").then(function (s) { pcApply(s); if (pc.me) pcMessengerLoad(); }).catch(function () { pc.loaded = true; pc.error = "Could not connect to the sign-in service."; render(); }); }
       // Project/group messages are stored in /api/projects, separate from Messenger inbox data.
       function pcProjectsRefresh() {
         if (!pc.me || document.visibilityState === "hidden") return;
@@ -4877,7 +4860,6 @@ function homeHtml() {
             '<button type="button" class="role-choice cc-carbon-card" data-pc="role" data-role="teacher"><span class="role-choice-icon">\ud83d\udcda</span><strong>Teacher</strong><span>Share resources, manage classes &amp; connect.</span><span class="cc-carbon-checks"><em>\u2713 Create &amp; manage classes</em><em>\u2713 Connect with students</em></span><b class="cc-carbon-continue">Continue \u2192</b></button></div>' +
             '<p class="cc-carbon-signin">Already have an account? <button type="button" data-pc="role" data-role="student">Sign In</button></p>' +
             '<button type="button" class="cc-carbon-create" data-pc="create-account" data-role="student">\ud83d\udc64\u2795 Create an Account</button>' +
-            '<button class="auth-switch cc-carbon-guest" type="button" data-action="guest-login">Continue as Guest \u2192</button>' +
             '<p class="cc-carbon-terms">By continuing, you agree to our<br><u>Terms of Service</u> and <u>Privacy Policy</u></p>' +
             '</div></section>';
         }
@@ -4893,7 +4875,7 @@ function homeHtml() {
           '<button class="auth-submit" type="submit">' + (registering ? 'Create '+roleName.toLowerCase()+' account →' : 'Log in →') + '</button></form>' +
           (registering ? '<button class="auth-switch" type="button" data-pc="mode">Already have an account? Log in</button>' : '<div class="cc-create-inside"><span>New to CampusConnect?</span><button class="cc-create-inside-btn" type="button" data-pc="create-account" data-role="' + (pc.roleChoice === "teacher" ? "teacher" : "student") + '">Create ' + roleName + ' Account</button></div>') +
           (!registering ? '<p class="cc-forgot-hint">Forgot password? Contact the CampusConnect admin (Jayed) to reset it.</p>' : '') +
-          (!registering ? '<button class="auth-switch" type="button" data-action="guest-login" style="margin-top:.5rem;color:#fff;font-weight:700">Continue as Guest →</button>' : '') + '</div></section>';
+          '</div></section>';
       }
       function loadAdminPanel() {
         apiCall("GET","/api/admin/overview").then(function(data){state.adminData=data;render();})
@@ -4964,14 +4946,13 @@ function homeHtml() {
       function render() {
         var app = document.getElementById("app");
         if (!pc.loaded) { document.body.classList.add("auth-mode"); document.querySelector(".bottom-nav").style.display = "none"; app.innerHTML = '<section class="auth-screen"><div class="auth-stars"></div><div class="auth-card"><div class="auth-brand"><div class="auth-logo"><img src="/assets/campusconnect-logo.svg?v=15" alt="CampusConnect" /></div><div class="font-display" style="font-size:1.2rem;font-weight:900">CampusConnect</div></div><p class="auth-sub">Preparing your campus community…</p></div></section>'; return; }
-        if (!pc.me && !pc.guest) { document.body.classList.add("auth-mode"); document.querySelector(".bottom-nav").style.display = "none"; app.innerHTML = authPageHtml(); return; }
+        if (!pc.me) { document.body.classList.add("auth-mode"); document.querySelector(".bottom-nav").style.display = "none"; app.innerHTML = authPageHtml(); return; }
         document.body.classList.remove("auth-mode");
         var h = "";
         if (state.actionError) {
           h += '<p class="alert-bar" role="alert">' + esc(state.actionError) + ' <button type="button" style="text-decoration:underline" data-action="dismiss-error">Dismiss</button></p>';
         }
-        if (pc.guest) { state.tab = "discover"; h += discoverHtml(); }
-        else if (state.tab === "home") h += homeHtml();
+        if (state.tab === "home") h += homeHtml();
         else if (state.tab === "discover") h += discoverHtml();
         else if (state.tab === "people") h += peopleHtml();
         else if (state.tab === "chat") h += chatHtml();
@@ -4984,11 +4965,11 @@ function homeHtml() {
         var chatUnreadCount = state.tab === "chat" ? 0 : ((pc.messenger.publicUnread||0) + (pc.messenger.directThreads||[]).reduce(function(n,t){return n+(t.unread||0);},0) + (pc.messenger.groupUnread||[]).reduce(function(n,t){return n+(t.count||0);},0));
         var notificationCount=notificationUnreadCount();
         var navIcons={home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>',discover:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>',people:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.2A5.3 5.3 0 0 1 7.8 13.5h2.4a5.3 5.3 0 0 1 5.3 5.3V20M16 4.8a3.5 3.5 0 0 1 0 6.7M18 14a5 5 0 0 1 3.5 4.8V20"/></svg>',chat:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.2A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01"/></svg>',activity:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 14.2 9l6.5 2.5-6.5 2.2-2.2 6.5-2.3-6.5-6.4-2.2L9.7 9z"/></svg>',profile:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>',admin:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 14 5.2l3-.2.9 2.9 2.6 1.5-.8 2.9.8 2.9-2.6 1.5-.9 2.9-3-.2L12 21l-2-2.2-3 .2-.9-2.9-2.6-1.5.8-2.9-.8-2.9 2.6-1.5.9-2.9 3 .2z"/><circle cx="12" cy="12" r="3"/></svg>'};
-        var sideItems = pc.guest ? [["discover",navIcons.discover,"Discover"]] : [["home",navIcons.home,"Home"],["discover",navIcons.discover,"Discover"],["people",navIcons.people,"People"],["chat",navIcons.chat,"Chat"],["activity",navIcons.activity,"Activity"],["profile",navIcons.profile,"Profile"]];
-        if (!pc.guest && pc.me && ["superadmin","admin","moderator"].indexOf(pc.me.privilege)>=0) sideItems.push(["admin",navIcons.admin,"Admin panel"]);
+        var sideItems = [["home",navIcons.home,"Home"],["discover",navIcons.discover,"Discover"],["people",navIcons.people,"People"],["chat",navIcons.chat,"Chat"],["activity",navIcons.activity,"Activity"],["profile",navIcons.profile,"Profile"]];
+        if (pc.me && ["superadmin","admin","moderator"].indexOf(pc.me.privilege)>=0) sideItems.push(["admin",navIcons.admin,"Admin panel"]);
         var sideNav = sideItems.map(function(item){var badgeCount=item[0]==="chat"?chatUnreadCount:item[0]==="people"?((pc.receivedRequests||[]).filter(function(u){return !notificationIsRead("connection:"+u);}).length):0;return '<button type="button" data-action="goto" data-tab="'+item[0]+'" aria-label="'+item[2]+'" title="'+item[2]+'"'+(state.tab===item[0]?' aria-current="page"':'')+'><span class="cc-side-icon" aria-hidden="true">'+item[1]+'</span><span>'+item[2]+'</span>'+(badgeCount>0?'<span class="nav-badge">'+badgeCount+'</span>':'')+'</button>';}).join("");
-        var displayName = pc.guest ? "Guest" : (pc.me.name || pc.me.username || "Student");
-        app.innerHTML = '<div class="cc-shell cc-sidebar-collapsed"><aside class="cc-sidebar" aria-label="Main navigation"><button type="button" class="cc-sidebar-collapse" data-action="toggle-sidebar-desktop" aria-label="Expand sidebar" title="Expand sidebar">☰</button><button type="button" class="cc-brand cc-brand-home" data-action="goto" data-tab="'+(pc.guest?'discover':'home')+'" aria-label="Go to Home" title="Go to Home"><span class="cc-brand-mark"><img src="/assets/campusconnect-logo.svg?v=15" alt="CampusConnect" /></span><span class="cc-brand-copy"><span class="cc-brand-name">CampusConnect</span><span class="cc-brand-tag">Connect · Collaborate · Grow</span></span></button><div class="cc-nav-label">Workspace</div><nav class="cc-side-nav" aria-label="Main navigation">'+sideNav+'</nav>'+(pc.guest?'':'<button type="button" class="cc-side-create" data-action="open-post-form" aria-label="Create a post" title="Create a post"><span class="cc-side-create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="cc-side-create-label">Create a post</span></button>')+'<div class="cc-sidebar-foot">'+(pc.guest?'Guest access · Read only':'Your campus community<br />Find collaborators. Build together.')+'</div>'+(pc.guest?'<button type="button" class="cc-side-logout" data-action="guest-exit"><span class="cc-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span><span>Sign in</span></button>':'<button type="button" class="cc-side-logout" data-action="account-settings"><span class="cc-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></span><span>Settings</span></button><button type="button" class="cc-side-logout" data-pc="logout"><span class="cc-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span><span>Log out</span></button>')+'</aside><button type="button" class="cc-mobile-scrim" data-action="close-mobile-sidebar" aria-label="Close navigation"></button><section class="cc-main"><div class="cc-topbar"><button type="button" class="cc-mobile-menu" data-action="toggle-sidebar" aria-label="Open navigation" title="Open navigation"><span aria-hidden="true">☰</span></button><div class="cc-topbar-brand"><span class="cc-topbar-mark" aria-hidden="true"><img src="/assets/campusconnect-logo.svg?v=15" alt="" /></span><span class="cc-topbar-brand-name">Campus Workspace</span></div><div class="cc-topbar-actions">'+(pc.guest?'<button type="button" class="cc-guest-return" data-action="guest-exit">↩ Sign in / Create account</button>':'<button type="button" class="cc-topbar-account" data-action="account-settings" aria-label="Account settings for '+esc(displayName)+'"><span class="cc-topbar-avatar">'+(pc.profile&&pc.profile.avatar?'<img src="'+esc(pc.profile.avatar)+'" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc-topbar-avatar-fallback" hidden>'+esc(initials(displayName))+'</span>':'<span class="cc-topbar-avatar-fallback">'+esc(initials(displayName))+'</span>')+'</span><span class="cc-topbar-user">'+esc(displayName)+'</span><span class="cc-topbar-chevron" aria-hidden="true">⌄</span></button><div class="cc-notification-wrap"><button type="button" class="cc-notification-trigger" data-action="notifications-toggle" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(notificationCount?'<span class="cc-notification-dot"></span>':'')+'</button>'+notificationsHtml()+'</div>')+'</div></div>'+h+'</section></div>';
+        var displayName = (pc.me.name || pc.me.username || "Student");
+        app.innerHTML = '<div class="cc-shell cc-sidebar-collapsed"><aside class="cc-sidebar" aria-label="Main navigation"><button type="button" class="cc-sidebar-collapse" data-action="toggle-sidebar-desktop" aria-label="Expand sidebar" title="Expand sidebar">☰</button><button type="button" class="cc-brand cc-brand-home" data-action="goto" data-tab="home" aria-label="Go to Home" title="Go to Home"><span class="cc-brand-mark"><img src="/assets/campusconnect-logo.svg?v=15" alt="CampusConnect" /></span><span class="cc-brand-copy"><span class="cc-brand-name">CampusConnect</span><span class="cc-brand-tag">Connect · Collaborate · Grow</span></span></button><div class="cc-nav-label">Workspace</div><nav class="cc-side-nav" aria-label="Main navigation">'+sideNav+'</nav>'+'<button type="button" class="cc-side-create" data-action="open-post-form" aria-label="Create a post" title="Create a post"><span class="cc-side-create-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span class="cc-side-create-label">Create a post</span></button>'+'<div class="cc-sidebar-foot">Your campus community<br />Find collaborators. Build together.</div>'+'<button type="button" class="cc-side-logout" data-action="account-settings"><span class="cc-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 0 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3h-.2a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 0 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/></svg></span><span>Settings</span></button><button type="button" class="cc-side-logout" data-pc="logout"><span class="cc-action-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg></span><span>Log out</span></button>'+'</aside><button type="button" class="cc-mobile-scrim" data-action="close-mobile-sidebar" aria-label="Close navigation"></button><section class="cc-main"><div class="cc-topbar"><button type="button" class="cc-mobile-menu" data-action="toggle-sidebar" aria-label="Open navigation" title="Open navigation"><span aria-hidden="true">☰</span></button><div class="cc-topbar-brand"><span class="cc-topbar-mark" aria-hidden="true"><img src="/assets/campusconnect-logo.svg?v=15" alt="" /></span><span class="cc-topbar-brand-name">Campus Workspace</span></div><div class="cc-topbar-actions">'+'<button type="button" class="cc-topbar-account" data-action="account-settings" aria-label="Account settings for '+esc(displayName)+'"><span class="cc-topbar-avatar">'+(pc.profile&&pc.profile.avatar?'<img src="'+esc(pc.profile.avatar)+'" alt="" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span class="cc-topbar-avatar-fallback" hidden>'+esc(initials(displayName))+'</span>':'<span class="cc-topbar-avatar-fallback">'+esc(initials(displayName))+'</span>')+'</span><span class="cc-topbar-user">'+esc(displayName)+'</span><span class="cc-topbar-chevron" aria-hidden="true">⌄</span></button><div class="cc-notification-wrap"><button type="button" class="cc-notification-trigger" data-action="notifications-toggle" aria-label="Notifications" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'+(notificationCount?'<span class="cc-notification-dot"></span>':'')+'</button>'+notificationsHtml()+'</div>'+'</div></div>'+h+'</section></div>';
         ccCallMedia();
         var mainView = app.querySelector(".cc-main");
         if (mainView && state.navTransition) { mainView.classList.add("cc-page-enter"); state.navTransition = false; }
@@ -5069,7 +5050,7 @@ function homeHtml() {
     if(b){e.preventDefault();openTour()}
   });
   window.ccMaybeStartFirstVisitTour=function(){
-    if(!pc.loaded||pc.me||pc.guest||!root.hidden)return;
+    if(!pc.loaded||pc.me||!root.hidden)return;
     try{if(localStorage.getItem(key)==="1")return}catch(e){}
     openTour();
   };
@@ -5465,7 +5446,7 @@ body.cc-light .discover-result-count{background:#dbeafe!important;color:#1e40af!
 </style>
 <script id="cc-audit-fix-v9-js">
 (function(){
- function isGuest(){return !!document.querySelector('[data-action="guest-exit"]')}
+ function isGuest(){return false}
  function syncNav(){var cur=document.querySelector('[data-tab][aria-current="page"]');var tab=cur?cur.getAttribute('data-tab'):'discover';
   document.querySelectorAll('[data-cc-nav]').forEach(function(b){b.classList.toggle('cc-nav-active',b.getAttribute('data-cc-nav')===tab)});}
  document.querySelectorAll('[data-cc-nav]').forEach(function(b){b.onclick=function(){
@@ -5553,7 +5534,7 @@ body.cc-light #cc-cgpa-out.cc-invalid{color:#be123c!important}
 </style>
 <script id="cc-audit-fix-v11-js">
 (function(){
- function isGuest(){return !!document.querySelector('[data-action="guest-exit"]')}
+ function isGuest(){return false}
  // theme persist: stored choice wins, re-apply if anything flips it
  function applyTheme(){var t=null;try{t=localStorage.getItem('cc-theme')}catch(e){}
    if(t==='light')document.body.classList.add('cc-light');
@@ -5737,5 +5718,22 @@ body.cc-light .auth-card .cc-role-toggle-hint{color:#a9b8d8}
   setTimeout(hide,3000);
 })();
 </script>
+<style id="cc-welcome-header-v16">
+.auth-card.cc-carbon .auth-topline{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;column-gap:12px!important;width:100%!important;box-sizing:border-box!important}
+.auth-card.cc-carbon .cc-carbon-brand{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;margin:0!important;position:static!important;transform:none!important}
+.auth-card.cc-carbon .cc-carbon-brand .auth-logo{flex:0 0 52px!important;width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;margin:0!important;position:relative!important;transform:none!important}
+.auth-card.cc-carbon .cc-carbon-brand>div:last-child{min-width:0!important;margin:0!important;padding:0!important;position:static!important;transform:none!important}
+.auth-card.cc-carbon .cc-carbon-name{white-space:nowrap!important;margin:0!important}
+.auth-card.cc-carbon .cc-carbon-tag{white-space:nowrap!important;margin:4px 0 0!important}
+.auth-card.cc-carbon .cc-carbon-tour{justify-self:end!important;align-self:center!important;flex:none!important;margin:0!important;position:static!important;transform:none!important}
+@media(max-width:420px){
+.auth-card.cc-carbon .auth-topline{column-gap:8px!important}
+.auth-card.cc-carbon .cc-carbon-brand{gap:10px!important}
+.auth-card.cc-carbon .cc-carbon-brand .auth-logo{flex-basis:46px!important;width:46px!important;height:46px!important;min-width:46px!important;max-width:46px!important}
+.auth-card.cc-carbon .cc-carbon-name{font-size:18px!important}
+.auth-card.cc-carbon .cc-carbon-tag{font-size:9px!important}
+.auth-card.cc-carbon .cc-carbon-tour{padding:8px 10px!important;font-size:12px!important;gap:6px!important}
+}
+</style>
 </body>
 </html>
